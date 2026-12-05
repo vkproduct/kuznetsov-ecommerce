@@ -114,8 +114,8 @@ FORMATS = {
      "pts": ["До 30 часов в месяц", "Новый функционал, интеграции, автоматизация", "Постановка задач и контроль подрядчиков", "Еженедельный созвон и ежемесячный отчёт"], "rec": False, "amount": 90000},
     {"name": "Партнёрство в росте", "tag": "Рекомендую", "price": "70 000 ₽", "per": "в месяц + 7% от прироста выручки", "term": "от 6 месяцев", "for": "Хотите расти и платить за результат, а не за часы.",
      "pts": ["Всё, что входит в «Сопровождение»", "Ответственность за рост конверсии и среднего чека", "Прирост считается к базе за 3–6 месяцев с учётом сезонности", "Бонус начисляется только с прироста — если роста нет, вы платите только фикс", "Прозрачный ежемесячный отчёт: база, факт, прирост"], "rec": True, "amount": 70000},
-    {"name": "Пилотный проект", "tag": "Быстрый старт", "price": "180 000 ₽", "per": "за проект", "term": "4–6 недель", "for": "Хотите сначала увидеть результат на одной задаче.",
-     "pts": ["Глубокий аудит воронки и аналитики", "Внедрение 3–5 улучшений конверсии", "Замер до и после", "Стоимость засчитывается при переходе в «Партнёрство в росте»"], "rec": False, "amount": 180000}]},
+    {"name": "Рост за 30 дней", "tag": "Пилотный проект", "price": "180 000 ₽", "per": "фиксированная цена за проект", "for": "Находим, где магазин теряет деньги, и сразу исправляем самое прибыльное. Не отчёт в стол, а внедрённые изменения и цифры до и после.",
+     "pts": ["Неделя 1. Разбор воронки, аналитики и поведения покупателей: где и почему уходят деньги", "Неделя 1. Список из 15–30 проблем с оценкой, сколько выручки теряет каждая", "Недели 2–4. Внедряем 3–5 самых прибыльных улучшений: карточка, корзина, оформление заказа, допродажи", "Настраиваем аналитику, чтобы рост был виден в цифрах", "День 30. Отчёт: конверсия и выручка до и после, план развития на 3 месяца", "Стоимость засчитывается, если продолжаем в «Партнёрстве в росте»"], "rec": False, "amount": 180000}]},
  "en": {"title": "Engagement models", "intro": "Three ways to work together. In Growth Partnership most of my reward depends on results: I earn more only when you do.",
    "note": "An in-house product manager costs far more plus taxes and hiring. Here you get the expertise behind official stores of global brands without hiring.",
    "items": [
@@ -123,8 +123,8 @@ FORMATS = {
      "pts": ["Up to 30 hours a month", "New features, integrations, automation", "Contractor management", "Weekly call and monthly report"], "rec": False, "amount": 90000},
     {"name": "Growth Partnership", "tag": "Recommended", "price": "70 000 ₽", "per": "per month + 7% of revenue growth", "term": "6 months minimum", "for": "You want to grow and pay for results, not hours.",
      "pts": ["Everything in Retainer", "Ownership of conversion and AOV growth", "Growth measured vs a seasonally adjusted 3–6 month baseline", "The fee applies only to growth — no growth, you pay only the fixed fee", "Transparent monthly report"], "rec": True, "amount": 70000},
-    {"name": "Sprint", "tag": "Quick start", "price": "180 000 ₽", "per": "per project", "term": "4–6 weeks", "for": "You want to see results on one focused project first.",
-     "pts": ["Deep funnel and analytics audit", "3–5 conversion improvements shipped", "Before/after measurement", "Credited towards Growth Partnership"], "rec": False, "amount": 180000}]},
+    {"name": "30-Day Sprint", "tag": "Pilot project", "price": "180 000 ₽", "per": "fixed project price", "for": "We find where your store loses money and fix the most profitable issues right away. Not a report for the drawer, but shipped changes with before/after numbers.",
+     "pts": ["Week 1. Funnel, analytics and behaviour review: where and why revenue leaks", "Week 1. 15–30 issues, each with an estimate of lost revenue", "Weeks 2–4. Ship the 3–5 most profitable fixes: product page, cart, checkout, upsells", "Analytics set up so the growth is measurable", "Day 30. Before/after conversion and revenue report plus a 3-month roadmap", "Fully credited if we continue with Growth Partnership"], "rec": False, "amount": 180000}]},
 }
 
 def formats(L):
