@@ -1,4 +1,4 @@
-# vadimkuznetsov.com — сайт фрилансера (RU/EN)
+# Kuznetsov Ecommerce Studio — сайт vadimkuznetsov.com (RU/EN)
 
 ## Что заменить перед запуском
 1. `site_build/data.py`: FORM_ENDPOINT (форма; бесплатно через formspree.io), TELEGRAM, EMAIL, KWORK. Затем `python3 build.py`.
@@ -18,6 +18,7 @@
 Отдельная страница под каждую услугу (RU /uslugi/…, EN /en/services/…), уникальные title/description/H1, canonical, hreflang RU/EN/x-default, Open Graph, Schema.org (Person, ProfessionalService, Service+Offer, FAQPage, BreadcrumbList), sitemap.xml с hreflang, robots.txt, перелинковка между услугами, ЧПУ, lazy-load изображений, адаптив, без внешних шрифтов и библиотек.
 
 ## Деплой (Cloudflare Pages + GitHub)
+- Сборка локально: `python3 src/build.py`; флаг NOINDEX в src/data.py.
 - Framework preset: None. Build command: пусто. Build output directory: `public`.
 - Каждый push в `main` автоматически публикует сайт.
 - Исходники генератора в `src/`. Сейчас `public/` закрыт от индексации (robots.txt Disallow + meta noindex) до замены заглушек.

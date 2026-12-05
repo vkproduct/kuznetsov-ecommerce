@@ -1,9 +1,12 @@
 import json, os, shutil, html
 from data import *
 
-OUT = "/home/claude/site"
-shutil.rmtree(OUT, ignore_errors=True)
-os.makedirs(OUT)
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "..", "public")
+IMG_KEEP = os.path.join(OUT, "img")
+for x in os.listdir(OUT) if os.path.isdir(OUT) else []:
+    if x != "img": shutil.rmtree(os.path.join(OUT, x)) if os.path.isdir(os.path.join(OUT, x)) else os.remove(os.path.join(OUT, x))
+os.makedirs(OUT, exist_ok=True)
 E = html.escape
 
 def usd(rub):
@@ -30,6 +33,8 @@ T = {
 def svc_url(s, lang):
     return f"/uslugi/{s['slug']}/" if lang == "ru" else f"/en/services/{s['en_slug']}/"
 
+ROBOTS = '<meta name="robots" content="noindex, nofollow">\n' if NOINDEX else ""
+
 def page(lang, path, alt_path, title, desc, body, schema, og_type="website"):
     t = T[lang]
     nav = "".join(f'<a href="{t["prefix"]}/#{a}">{t[k]}</a>' for k, a in [("services", "services"), ("portfolio", "portfolio"), ("about", "about"), ("contact", "contact")])
@@ -38,7 +43,7 @@ def page(lang, path, alt_path, title, desc, body, schema, og_type="website"):
 <html lang="{lang}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+{ROBOTS}<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{DOMAIN}{path}">
@@ -58,14 +63,14 @@ def page(lang, path, alt_path, title, desc, body, schema, og_type="website"):
 </head>
 <body>
 <header class="top"><div class="wrap row">
-<a class="logo" href="{t['prefix']}/">Vadim Kuznetsov</a>
+<a class="logo" href="{t['prefix']}/">{BRAND}</a>
 <nav>{nav}<a class="lang" href="{alt_path}" hreflang="{'en' if lang=='ru' else 'ru'}">{t['switch']}</a></nav>
 </div></header>
 <main>
 {body}
 </main>
 <footer class="foot"><div class="wrap">
-<p>© 2026 Vadim Kuznetsov · <a href="{TELEGRAM}" rel="noopener">Telegram</a> · <a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="{KWORK}" rel="noopener">Kwork</a></p>
+<p>© 2026 {BRAND} · Vadim Kuznetsov · <a href="{TELEGRAM}" rel="noopener">Telegram</a> · <a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="{KWORK}" rel="noopener">Kwork</a></p>
 </div></footer>
 <script src="/js/form.js" defer></script>
 </body>
@@ -102,7 +107,7 @@ def home(lang):
     if L == "ru":
         h1 = "Создание и развитие интернет-магазинов"
         sub = "15+ лет в e-commerce. Строил и развивал официальные магазины Tefal, Moulinex, Nestlé Purina, Nintendo, Hansgrohe. Сейчас создаю маркетплейс с нуля для суперприложения Namba One."
-        title = "Вадим Кузнецов — создание интернет-магазинов, аудит и аналитика | фрилансер"
+        title = "Kuznetsov Ecommerce Studio — создание и развитие интернет-магазинов"
         desc = "Фрилансер в e-commerce с опытом 15+ лет: создание интернет-магазинов под ключ, ведение и развитие, аудит, настройка GA4 и Метрики, ТЗ. Tefal, Nintendo, Nestlé."
         about = """<p>Больше 15 лет занимаюсь e-commerce и продакт-менеджментом, есть MBA. В роли Project и Product Manager запускал и развивал официальные интернет-магазины Tefal, Moulinex, Nestlé Purina, Nintendo, Hansgrohe, Mavi, Alpika, а также магазин «Акватории» — одного из ведущих дистрибьюторов сантехники в Казахстане.</p>
 <p>Сейчас строю маркетплейс с нуля в мобильном суперприложении Namba One. Раньше был сооснователем студии решений для продавцов на Shopify и Ecwid с рынком в США — студию купил крупный игрок рынка. Есть актуальный сертификат Google по Google Analytics.</p>
@@ -111,7 +116,7 @@ def home(lang):
     else:
         h1 = "I build and grow online stores"
         sub = "15+ years in e-commerce. Built and grew official stores for Tefal, Moulinex, Nestlé Purina, Nintendo and Hansgrohe. Now building a marketplace from scratch for the Namba One super app."
-        title = "Vadim Kuznetsov — Freelance E-commerce Product Manager & Store Developer"
+        title = "Kuznetsov Ecommerce Studio — E-commerce Store Development & Growth"
         desc = "Freelance e-commerce expert with 15+ years: store development, growth, audits, GA4 setup and product specs. Tefal, Nintendo, Nestlé Purina."
         about = """<p>15+ years in e-commerce and product management, MBA. As Project and Product Manager I launched and grew official online stores for Tefal, Moulinex, Nestlé Purina, Nintendo, Hansgrohe, Mavi, Alpika and Aquatoria, a leading plumbing distributor in Kazakhstan.</p>
 <p>Today I'm building a marketplace from scratch inside the Namba One super app. Previously I co-founded a studio building tools for Shopify and Ecwid merchants in the US, later acquired by a major market player. Google Analytics certified.</p>"""
@@ -133,12 +138,12 @@ def home(lang):
 {form(L)}"""
     path = "/" if L == "ru" else "/en/"
     alt = "/en/" if L == "ru" else "/"
-    offers = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Vadim Kuznetsov — e-commerce", "url": DOMAIN + path,
+    offers = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": BRAND, "url": DOMAIN + path,
               "areaServed": ["RU", "KZ", "KG", "UZ"], "founder": {"@type": "Person", "name": "Vadim Kuznetsov"},
               "hasOfferCatalog": {"@type": "OfferCatalog", "name": t["services"], "itemListElement": [
                   {"@type": "Offer", "price": s["price"] if L == "ru" else usd(s["price"]), "priceCurrency": "RUB" if L == "ru" else "USD",
                    "itemOffered": {"@type": "Service", "name": s[L]["name"], "url": DOMAIN + svc_url(s, L)}} for s in SERVICES]}}
-    return path, alt, page(L, path, alt, title, desc, body, [person(L), offers, {"@context": "https://schema.org", "@type": "WebSite", "url": DOMAIN, "name": "Vadim Kuznetsov", "inLanguage": L}])
+    return path, alt, page(L, path, alt, title, desc, body, [person(L), offers, {"@context": "https://schema.org", "@type": "WebSite", "url": DOMAIN, "name": BRAND, "inLanguage": L}])
 
 def service(s, lang):
     t = T[lang]; d = s[lang]; L = lang
@@ -188,12 +193,12 @@ for path, alt in urls:
               f'<xhtml:link rel="alternate" hreflang="ru" href="{DOMAIN}{ru}"/><xhtml:link rel="alternate" hreflang="en" href="{DOMAIN}{en}"/></url>')
 sm.append("</urlset>")
 open(f"{OUT}/sitemap.xml", "w").write("\n".join(sm))
-open(f"{OUT}/robots.txt", "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n")
+open(f"{OUT}/robots.txt", "w").write("User-agent: *\nDisallow: /\n" if NOINDEX else f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n")
 open(f"{OUT}/404.html", "w").write(page("ru", "/404.html", "/en/", "Страница не найдена", "Страница не найдена", '<section class="hero"><div class="wrap"><h1>Страница не найдена</h1><p><a class="btn" href="/">На главную</a></p></div></section>', []))
 
 for sub in ("css", "js", "img/portfolio"):
     os.makedirs(f"{OUT}/{sub}", exist_ok=True)
-shutil.copy("/home/claude/site_build/style.css", f"{OUT}/css/style.css")
-shutil.copy("/home/claude/site_build/form.js", f"{OUT}/js/form.js")
+shutil.copy(os.path.join(HERE, "style.css"), f"{OUT}/css/style.css")
+shutil.copy(os.path.join(HERE, "form.js"), f"{OUT}/js/form.js")
 open(f"{OUT}/favicon.svg", "w").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#111"/><text x="32" y="42" font-family="Arial" font-size="28" font-weight="700" fill="#fff" text-anchor="middle">VK</text></svg>')
 print(len(pages), "pages")
