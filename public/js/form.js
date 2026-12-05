@@ -14,3 +14,8 @@ document.querySelectorAll('form.form').forEach(function (f) {
       .finally(function () { b.disabled = false; });
   });
 });
+
+document.querySelectorAll('[data-about]').forEach(function (el) {
+  fetch(el.dataset.about).then(function (r) { return r.json(); })
+    .then(function (d) { el.innerHTML = d.html; }).catch(function () {});
+});

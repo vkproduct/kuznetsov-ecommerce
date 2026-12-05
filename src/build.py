@@ -139,8 +139,10 @@ def home(lang):
 </div></section>
 <section id="services" class="sec"><div class="wrap"><div class="sec-head"><h2><span class="kicker">01</span>{t['services']}</h2></div><div class="svc">{cards}</div></div></section>
 <section id="portfolio" class="sec alt"><div class="wrap"><div class="sec-head"><h2><span class="kicker">02</span>{t['portfolio']}</h2></div><div class="cases">{port}</div></div></section>
-<section id="about" class="sec"><div class="wrap"><div class="sec-head"><h2><span class="kicker">03</span>{t['about']}</h2></div><div class="about"><p class="lead">{lead}</p><div>{about}</div></div></div></section>
+<section id="about" class="sec"><div class="wrap"><div class="sec-head"><h2><span class="kicker">03</span>{t['about']}</h2></div><!--noindex--><noindex><div class="about" data-nosnippet data-about="/private/about-{L}.json" aria-live="polite"></div></noindex><!--/noindex--></div></section>
 {form(L)}"""
+    os.makedirs(f"{OUT}/private", exist_ok=True)
+    json.dump({"html": f'<p class="lead">{lead}</p><div>{about}</div>'}, open(f"{OUT}/private/about-{L}.json", "w"), ensure_ascii=False)
     path = "/" if L == "ru" else "/en/"
     alt = "/en/" if L == "ru" else "/"
     offers = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": BRAND, "url": DOMAIN + path,
@@ -198,7 +200,7 @@ for path, alt in urls:
               f'<xhtml:link rel="alternate" hreflang="ru" href="{DOMAIN}{ru}"/><xhtml:link rel="alternate" hreflang="en" href="{DOMAIN}{en}"/></url>')
 sm.append("</urlset>")
 open(f"{OUT}/sitemap.xml", "w").write("\n".join(sm))
-open(f"{OUT}/robots.txt", "w").write("User-agent: *\nDisallow: /\n" if NOINDEX else f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n")
+open(f"{OUT}/robots.txt", "w").write("User-agent: *\nDisallow: /\n" if NOINDEX else f"User-agent: *\nDisallow: /private/\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n")
 open(f"{OUT}/404.html", "w").write(page("ru", "/404.html", "/en/", "Страница не найдена", "Страница не найдена", '<section class="hero"><div class="wrap"><h1>Страница не найдена</h1><p><a class="btn" href="/">На главную</a></p></div></section>', []))
 
 for sub in ("css", "js", "img/portfolio"):
@@ -206,5 +208,6 @@ for sub in ("css", "js", "img/portfolio"):
 shutil.copy(os.path.join(HERE, "style.css"), f"{OUT}/css/style.css")
 shutil.copy(os.path.join(HERE, "form.js"), f"{OUT}/js/form.js")
 shutil.copytree(os.path.join(HERE, "fonts"), f"{OUT}/fonts", dirs_exist_ok=True)
+open(f"{OUT}/_headers", "w").write("/private/*\n  X-Robots-Tag: noindex, nofollow, noarchive\n")
 open(f"{OUT}/favicon.svg", "w").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0f0f0e"/><text x="32" y="44" font-family="Georgia,serif" font-size="34" fill="#f6f4ef" text-anchor="middle">K</text></svg>')
 print(len(pages), "pages")
