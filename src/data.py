@@ -6,7 +6,7 @@ TELEGRAM = "https://t.me/YOUR_TELEGRAM"               # заменить
 EMAIL = "hello@kuznetsovecommerce.com"                    # заменить при необходимости
 KWORK = "https://kwork.ru/user/YOUR_LOGIN"            # заменить
 
-BRANDS = ["Tefal", "Moulinex", "Nestlé Purina", "Nintendo", "Hansgrohe", "Mavi", "Alpika", "Акватория", "Namba One"]
+BRANDS = ["Tefal", "Moulinex", "Nestlé Purina", "Nintendo", "Hansgrohe", "Mavi", "Alpika", "Акватория", "Namba One", "Peshi"]
 
 # Услуги: slug, ru/en
 SERVICES = [

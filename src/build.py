@@ -101,7 +101,7 @@ def person(lang):
             "alternateName": "Вадим Кузнецов", "url": DOMAIN,
             "jobTitle": "E-commerce Product Manager" if lang == "en" else "Продакт-менеджер в e-commerce",
             "knowsAbout": ["e-commerce", "Shopify", "Tilda", "Ecwid", "Google Analytics 4", "Яндекс Метрика", "marketplace"],
-            "hasCredential": {"@type": "EducationalOccupationalCredential", "name": "Google Analytics Certification"},
+            "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": "Google Analytics Certification"}, {"@type": "EducationalOccupationalCredential", "name": "Microsoft AI Product Management Professional Certificate"}, {"@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": "MBA in Marketing"}],
             "sameAs": [TELEGRAM, KWORK]}
 
 def home(lang):
@@ -111,20 +111,20 @@ def home(lang):
         sub = "15+ лет в e-commerce. Строил и развивал официальные магазины Tefal, Moulinex, Nestlé Purina, Nintendo, Hansgrohe. Сейчас создаю маркетплейс с нуля для суперприложения Namba One."
         title = "Kuznetsov Ecommerce Studio — создание и развитие интернет-магазинов"
         desc = "Фрилансер в e-commerce с опытом 15+ лет: создание интернет-магазинов под ключ, ведение и развитие, аудит, настройка GA4 и Метрики, ТЗ. Tefal, Nintendo, Nestlé."
-        about = """<p>Больше 15 лет занимаюсь e-commerce и продакт-менеджментом, есть MBA. В роли Project и Product Manager запускал и развивал официальные интернет-магазины Tefal, Moulinex, Nestlé Purina, Nintendo, Hansgrohe, Mavi, Alpika, а также магазин «Акватории» — одного из ведущих дистрибьюторов сантехники в Казахстане.</p>
-<p>Сейчас строю маркетплейс с нуля в мобильном суперприложении Namba One. Раньше был сооснователем студии решений для продавцов на Shopify и Ecwid с рынком в США — студию купил крупный игрок рынка. Есть актуальный сертификат Google по Google Analytics.</p>
+        about = """<p>Больше 15 лет занимаюсь e-commerce и продакт-менеджментом, есть MBA в маркетинге. В роли Project и Product Manager запускал и развивал официальные интернет-магазины Tefal, Moulinex, Nestlé Purina, Nintendo, Hansgrohe, Mavi, Alpika, а также магазин «Акватории» — одного из ведущих дистрибьюторов сантехники в Казахстане.</p>
+<p>Сейчас строю маркетплейс с нуля в мобильном суперприложении Namba One. Раньше был сооснователем студии решений для продавцов на Shopify и Ecwid с рынком в США — студию купил крупный игрок рынка. Имею официальные профессиональные сертификаты Microsoft AI Product Management и Google Analytics.</p>
 <p>Работаю удалённо с заказчиками из России, Казахстана, Кыргызстана, Узбекистана и других стран.</p>"""
         lead = "15 лет строю e-commerce для <em>мировых брендов</em>. Теперь — для вашего бизнеса."
-        stats = [("15+", "лет в e-commerce"), ("9", "крупных магазинов и маркетплейсов"), ("MBA", "и сертификат Google Analytics")]
+        stats = [("15+", "лет в e-commerce"), ("10", "официальных интернет-магазинов западных брендов, дистрибьюторской компании, международного маркетплейса и премиального ресторана"), ("MBA", "в маркетинге, а также официальные профессиональные сертификаты Microsoft AI Product Management и Google Analytics")]
     else:
         h1 = "Online stores that <em>sell</em>"
         sub = "15+ years in e-commerce. Built and grew official stores for Tefal, Moulinex, Nestlé Purina, Nintendo and Hansgrohe. Now building a marketplace from scratch for the Namba One super app."
         title = "Kuznetsov Ecommerce Studio — E-commerce Store Development & Growth"
         desc = "Freelance e-commerce expert with 15+ years: store development, growth, audits, GA4 setup and product specs. Tefal, Nintendo, Nestlé Purina."
-        about = """<p>15+ years in e-commerce and product management, MBA. As Project and Product Manager I launched and grew official online stores for Tefal, Moulinex, Nestlé Purina, Nintendo, Hansgrohe, Mavi, Alpika and Aquatoria, a leading plumbing distributor in Kazakhstan.</p>
-<p>Today I'm building a marketplace from scratch inside the Namba One super app. Previously I co-founded a studio building tools for Shopify and Ecwid merchants in the US, later acquired by a major market player. Google Analytics certified.</p>"""
+        about = """<p>15+ years in e-commerce and product management, MBA in Marketing. As Project and Product Manager I launched and grew official online stores for Tefal, Moulinex, Nestlé Purina, Nintendo, Hansgrohe, Mavi, Alpika and Aquatoria, a leading plumbing distributor in Kazakhstan.</p>
+<p>Today I'm building a marketplace from scratch inside the Namba One super app. Previously I co-founded a studio building tools for Shopify and Ecwid merchants in the US, later acquired by a major market player. Official professional certificates in Microsoft AI Product Management and Google Analytics.</p>"""
         lead = "15 years building e-commerce for <em>global brands</em>. Now for your business."
-        stats = [("15+", "years in e-commerce"), ("9", "major stores & marketplaces"), ("MBA", "+ Google Analytics certified")]
+        stats = [("15+", "years in e-commerce"), ("10", "official online stores of Western brands, a distribution company, an international marketplace and a premium restaurant"), ("MBA", "in Marketing, plus official professional certificates in Microsoft AI Product Management and Google Analytics")]
     cards = "".join(f"""<a class="item" href="{svc_url(s,L)}"><span class="n">{i:02d}</span><h3>{E(s[L]['name'])}</h3><p>{E(s[L]['short'])}</p><span class="p">{t['from']} {price(s['price'],L)}</span><span class="ar">→</span></a>""" for i, s in enumerate(SERVICES, 1))
     port = "".join(f"""<article class="case"><img src="/img/portfolio/{p['id']}.webp" alt="{E(p[L][0])} — {E(p[L][1])}" loading="lazy" width="800" height="600"><div><h3>{E(p[L][0])}</h3><p class="muted">{E(p[L][1])}</p><p>{E(p[L][2])}</p></div></article>""" for p in PORTFOLIO)
     st = "".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in stats)
