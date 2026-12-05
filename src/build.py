@@ -1,0 +1,199 @@
+import json, os, shutil, html
+from data import *
+
+OUT = "/home/claude/site"
+shutil.rmtree(OUT, ignore_errors=True)
+os.makedirs(OUT)
+E = html.escape
+
+def usd(rub):
+    return max(20, round(rub / 85 / 5) * 5)
+
+def price(rub, lang):
+    return f"{rub:,} ₽".replace(",", " ") if lang == "ru" else f"${usd(rub):,}"
+
+T = {
+ "ru": {"home": "Главная", "services": "Услуги", "portfolio": "Портфолио", "about": "Обо мне", "contact": "Контакты",
+        "from": "от", "order": "Обсудить проект", "more": "Подробнее", "includes": "Что входит", "packages": "Пакеты и цены",
+        "faq": "Частые вопросы", "other": "Другие услуги", "name": "Имя", "contact_f": "Telegram или email", "msg": "Расскажите о задаче",
+        "send": "Отправить", "sent": "Спасибо! Отвечу в течение дня.", "err": "Не отправилось. Напишите в Telegram.",
+        "consent": "Отправляя форму, вы соглашаетесь на обработку данных для ответа на заявку.",
+        "svc_path": "uslugi", "switch": "EN", "prefix": "", "lead": "Фрилансер в e-commerce: создание и развитие интернет-магазинов, аудит, аналитика"},
+ "en": {"home": "Home", "services": "Services", "portfolio": "Portfolio", "about": "About", "contact": "Contact",
+        "from": "from", "order": "Discuss a project", "more": "Learn more", "includes": "What's included", "packages": "Packages & pricing",
+        "faq": "FAQ", "other": "Other services", "name": "Name", "contact_f": "Telegram or email", "msg": "Tell me about your project",
+        "send": "Send", "sent": "Thanks! I'll reply within a day.", "err": "Something went wrong. Message me on Telegram.",
+        "consent": "By submitting you agree to the processing of your data to reply to your request.",
+        "svc_path": "services", "switch": "RU", "prefix": "/en", "lead": "Freelance e-commerce product manager: store development, growth, audits and analytics"},
+}
+
+def svc_url(s, lang):
+    return f"/uslugi/{s['slug']}/" if lang == "ru" else f"/en/services/{s['en_slug']}/"
+
+def page(lang, path, alt_path, title, desc, body, schema, og_type="website"):
+    t = T[lang]
+    nav = "".join(f'<a href="{t["prefix"]}/#{a}">{t[k]}</a>' for k, a in [("services", "services"), ("portfolio", "portfolio"), ("about", "about"), ("contact", "contact")])
+    ld = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in schema)
+    return f"""<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{E(title)}</title>
+<meta name="description" content="{E(desc)}">
+<link rel="canonical" href="{DOMAIN}{path}">
+<link rel="alternate" hreflang="ru" href="{DOMAIN}{path if lang=='ru' else alt_path}">
+<link rel="alternate" hreflang="en" href="{DOMAIN}{path if lang=='en' else alt_path}">
+<link rel="alternate" hreflang="x-default" href="{DOMAIN}{path if lang=='ru' else alt_path}">
+<meta property="og:type" content="{og_type}">
+<meta property="og:title" content="{E(title)}">
+<meta property="og:description" content="{E(desc)}">
+<meta property="og:url" content="{DOMAIN}{path}">
+<meta property="og:image" content="{DOMAIN}/img/og.jpg">
+<meta property="og:locale" content="{'ru_RU' if lang=='ru' else 'en_US'}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+{ld}
+</head>
+<body>
+<header class="top"><div class="wrap row">
+<a class="logo" href="{t['prefix']}/">Vadim Kuznetsov</a>
+<nav>{nav}<a class="lang" href="{alt_path}" hreflang="{'en' if lang=='ru' else 'ru'}">{t['switch']}</a></nav>
+</div></header>
+<main>
+{body}
+</main>
+<footer class="foot"><div class="wrap">
+<p>© 2026 Vadim Kuznetsov · <a href="{TELEGRAM}" rel="noopener">Telegram</a> · <a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="{KWORK}" rel="noopener">Kwork</a></p>
+</div></footer>
+<script src="/js/form.js" defer></script>
+</body>
+</html>"""
+
+def form(lang):
+    t = T[lang]
+    return f"""<section id="contact" class="sec alt"><div class="wrap narrow">
+<h2>{t['contact']}</h2>
+<p class="muted">{'Опишите задачу — отвечу в течение рабочего дня и предложу формат работы.' if lang=='ru' else 'Describe your task and I will reply within one business day.'}</p>
+<form class="form" action="{FORM_ENDPOINT}" method="POST" data-ok="{E(t['sent'])}" data-err="{E(t['err'])}">
+<label>{t['name']}<input name="name" required autocomplete="name"></label>
+<label>{t['contact_f']}<input name="contact" required></label>
+<label>{t['msg']}<textarea name="message" rows="5" required></textarea></label>
+<input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off">
+<input type="hidden" name="lang" value="{lang}">
+<button class="btn" type="submit">{t['send']}</button>
+<p class="small muted">{t['consent']}</p>
+<p class="status" role="status"></p>
+</form>
+<p class="links"><a class="btn ghost" href="{TELEGRAM}" rel="noopener">Telegram</a> <a class="btn ghost" href="mailto:{EMAIL}">Email</a> <a class="btn ghost" href="{KWORK}" rel="noopener">Kwork</a></p>
+</div></section>"""
+
+def person(lang):
+    return {"@context": "https://schema.org", "@type": "Person", "name": "Vadim Kuznetsov",
+            "alternateName": "Вадим Кузнецов", "url": DOMAIN,
+            "jobTitle": "E-commerce Product Manager" if lang == "en" else "Продакт-менеджер в e-commerce",
+            "knowsAbout": ["e-commerce", "Shopify", "Tilda", "Ecwid", "Google Analytics 4", "Яндекс Метрика", "marketplace"],
+            "hasCredential": {"@type": "EducationalOccupationalCredential", "name": "Google Analytics Certification"},
+            "sameAs": [TELEGRAM, KWORK]}
+
+def home(lang):
+    t = T[lang]; L = lang
+    if L == "ru":
+        h1 = "Создание и развитие интернет-магазинов"
+        sub = "15+ лет в e-commerce. Строил и развивал официальные магазины Tefal, Moulinex, Nestlé Purina, Nintendo, Hansgrohe. Сейчас создаю маркетплейс с нуля для суперприложения Namba One."
+        title = "Вадим Кузнецов — создание интернет-магазинов, аудит и аналитика | фрилансер"
+        desc = "Фрилансер в e-commerce с опытом 15+ лет: создание интернет-магазинов под ключ, ведение и развитие, аудит, настройка GA4 и Метрики, ТЗ. Tefal, Nintendo, Nestlé."
+        about = """<p>Больше 15 лет занимаюсь e-commerce и продакт-менеджментом, есть MBA. В роли Project и Product Manager запускал и развивал официальные интернет-магазины Tefal, Moulinex, Nestlé Purina, Nintendo, Hansgrohe, Mavi, Alpika, а также магазин «Акватории» — одного из ведущих дистрибьюторов сантехники в Казахстане.</p>
+<p>Сейчас строю маркетплейс с нуля в мобильном суперприложении Namba One. Раньше был сооснователем студии решений для продавцов на Shopify и Ecwid с рынком в США — студию купил крупный игрок рынка. Есть актуальный сертификат Google по Google Analytics.</p>
+<p>Работаю удалённо с заказчиками из России, Казахстана, Кыргызстана, Узбекистана и других стран.</p>"""
+        stats = [("15+", "лет в e-commerce"), ("9", "крупных магазинов и маркетплейсов"), ("MBA", "и сертификат Google Analytics")]
+    else:
+        h1 = "I build and grow online stores"
+        sub = "15+ years in e-commerce. Built and grew official stores for Tefal, Moulinex, Nestlé Purina, Nintendo and Hansgrohe. Now building a marketplace from scratch for the Namba One super app."
+        title = "Vadim Kuznetsov — Freelance E-commerce Product Manager & Store Developer"
+        desc = "Freelance e-commerce expert with 15+ years: store development, growth, audits, GA4 setup and product specs. Tefal, Nintendo, Nestlé Purina."
+        about = """<p>15+ years in e-commerce and product management, MBA. As Project and Product Manager I launched and grew official online stores for Tefal, Moulinex, Nestlé Purina, Nintendo, Hansgrohe, Mavi, Alpika and Aquatoria, a leading plumbing distributor in Kazakhstan.</p>
+<p>Today I'm building a marketplace from scratch inside the Namba One super app. Previously I co-founded a studio building tools for Shopify and Ecwid merchants in the US, later acquired by a major market player. Google Analytics certified.</p>"""
+        stats = [("15+", "years in e-commerce"), ("9", "major stores & marketplaces"), ("MBA", "+ Google Analytics certified")]
+    cards = "".join(f"""<article class="card"><h3><a href="{svc_url(s,L)}">{E(s[L]['name'])}</a></h3><p>{E(s[L]['short'])}</p><p class="price">{t['from']} {price(s['price'],L)}</p><a class="more" href="{svc_url(s,L)}">{t['more']} →</a></article>""" for s in SERVICES)
+    port = "".join(f"""<article class="case"><img src="/img/portfolio/{p['id']}.webp" alt="{E(p[L][0])} — {E(p[L][1])}" loading="lazy" width="800" height="500"><div><h3>{E(p[L][0])}</h3><p class="muted">{E(p[L][1])}</p><p>{E(p[L][2])}</p></div></article>""" for p in PORTFOLIO)
+    st = "".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in stats)
+    body = f"""<section class="hero"><div class="wrap">
+<p class="eyebrow">{t['lead']}</p>
+<h1>{h1}</h1>
+<p class="sub">{sub}</p>
+<p><a class="btn" href="#contact">{t['order']}</a> <a class="btn ghost" href="#services">{t['services']}</a></p>
+<div class="stats">{st}</div>
+<p class="brands">{' · '.join(E(b) for b in BRANDS)}</p>
+</div></section>
+<section id="services" class="sec"><div class="wrap"><h2>{t['services']}</h2><div class="grid">{cards}</div></div></section>
+<section id="portfolio" class="sec alt"><div class="wrap"><h2>{t['portfolio']}</h2><div class="cases">{port}</div></div></section>
+<section id="about" class="sec"><div class="wrap narrow"><h2>{t['about']}</h2>{about}</div></section>
+{form(L)}"""
+    path = "/" if L == "ru" else "/en/"
+    alt = "/en/" if L == "ru" else "/"
+    offers = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Vadim Kuznetsov — e-commerce", "url": DOMAIN + path,
+              "areaServed": ["RU", "KZ", "KG", "UZ"], "founder": {"@type": "Person", "name": "Vadim Kuznetsov"},
+              "hasOfferCatalog": {"@type": "OfferCatalog", "name": t["services"], "itemListElement": [
+                  {"@type": "Offer", "price": s["price"] if L == "ru" else usd(s["price"]), "priceCurrency": "RUB" if L == "ru" else "USD",
+                   "itemOffered": {"@type": "Service", "name": s[L]["name"], "url": DOMAIN + svc_url(s, L)}} for s in SERVICES]}}
+    return path, alt, page(L, path, alt, title, desc, body, [person(L), offers, {"@context": "https://schema.org", "@type": "WebSite", "url": DOMAIN, "name": "Vadim Kuznetsov", "inLanguage": L}])
+
+def service(s, lang):
+    t = T[lang]; d = s[lang]; L = lang
+    path = svc_url(s, L); alt = svc_url(s, "en" if L == "ru" else "ru")
+    inc = "".join(f"<li>{E(x)}</li>" for x in d["includes"])
+    pk = "".join(f"""<div class="pkg"><h3>{E(n)}</h3><p class="price">{price(p,L)}</p><p class="muted">{E(term)}</p><p>{E(txt)}</p><a class="btn" href="#contact">{t['order']}</a></div>""" for n, p, term, txt in d["packages"])
+    faq = "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in d["faq"])
+    other = "".join(f'<li><a href="{svc_url(o,L)}">{E(o[L]["name"])}</a></li>' for o in SERVICES if o is not s)
+    crumbs = f'<nav class="crumbs" aria-label="breadcrumbs"><a href="{t["prefix"]}/">{t["home"]}</a> › <a href="{t["prefix"]}/#services">{t["services"]}</a> › <span>{E(d["name"])}</span></nav>'
+    proof = ("Опыт: официальные магазины Tefal, Moulinex, Nestlé Purina, Nintendo, Hansgrohe и маркетплейс Namba One." if L == "ru"
+             else "Experience: official stores of Tefal, Moulinex, Nestlé Purina, Nintendo, Hansgrohe and the Namba One marketplace.")
+    body = f"""<section class="hero small"><div class="wrap">{crumbs}
+<h1>{E(d['h1'])}</h1><p class="sub">{E(d['intro'])}</p><p class="muted">{proof}</p>
+<p><a class="btn" href="#contact">{t['order']}</a> <span class="price inline">{t['from']} {price(s['price'],L)}</span></p></div></section>
+<section class="sec"><div class="wrap narrow"><h2>{t['includes']}</h2><ul class="check">{inc}</ul></div></section>
+<section class="sec alt"><div class="wrap"><h2>{t['packages']}</h2><div class="grid three">{pk}</div></div></section>
+{f'<section class="sec"><div class="wrap narrow"><h2>{t["faq"]}</h2>{faq}</div></section>' if faq else ''}
+<section class="sec"><div class="wrap narrow"><h2>{t['other']}</h2><ul class="links-list">{other}</ul></div></section>
+{form(L)}"""
+    schema = [
+        {"@context": "https://schema.org", "@type": "Service", "name": d["name"], "description": d["desc"], "url": DOMAIN + path,
+         "provider": {"@type": "Person", "name": "Vadim Kuznetsov", "url": DOMAIN},
+         "areaServed": ["RU", "KZ", "KG", "UZ"],
+         "offers": [{"@type": "Offer", "name": n, "price": p if L == "ru" else usd(p), "priceCurrency": "RUB" if L == "ru" else "USD"} for n, p, _, _ in d["packages"]]},
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": t["home"], "item": DOMAIN + t["prefix"] + "/"},
+            {"@type": "ListItem", "position": 2, "name": d["name"], "item": DOMAIN + path}]}]
+    if d["faq"]:
+        schema.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in d["faq"]]})
+    return path, alt, page(L, path, alt, d["title"], d["desc"], body, schema)
+
+pages = [home("ru"), home("en")] + [service(s, l) for s in SERVICES for l in ("ru", "en")]
+urls = []
+for path, alt, content in pages:
+    d = os.path.join(OUT, path.strip("/"))
+    os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, "index.html"), "w").write(content)
+    urls.append((path, alt))
+
+# sitemap with hreflang
+sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+for path, alt in urls:
+    ru = path if not path.startswith("/en") else alt
+    en = path if path.startswith("/en") else alt
+    sm.append(f'<url><loc>{DOMAIN}{path}</loc><lastmod>2026-12-05</lastmod>'
+              f'<xhtml:link rel="alternate" hreflang="ru" href="{DOMAIN}{ru}"/><xhtml:link rel="alternate" hreflang="en" href="{DOMAIN}{en}"/></url>')
+sm.append("</urlset>")
+open(f"{OUT}/sitemap.xml", "w").write("\n".join(sm))
+open(f"{OUT}/robots.txt", "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n")
+open(f"{OUT}/404.html", "w").write(page("ru", "/404.html", "/en/", "Страница не найдена", "Страница не найдена", '<section class="hero"><div class="wrap"><h1>Страница не найдена</h1><p><a class="btn" href="/">На главную</a></p></div></section>', []))
+
+for sub in ("css", "js", "img/portfolio"):
+    os.makedirs(f"{OUT}/{sub}", exist_ok=True)
+shutil.copy("/home/claude/site_build/style.css", f"{OUT}/css/style.css")
+shutil.copy("/home/claude/site_build/form.js", f"{OUT}/js/form.js")
+open(f"{OUT}/favicon.svg", "w").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#111"/><text x="32" y="42" font-family="Arial" font-size="28" font-weight="700" fill="#fff" text-anchor="middle">VK</text></svg>')
+print(len(pages), "pages")
