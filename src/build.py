@@ -113,7 +113,7 @@ FORMATS = {
     {"name": "Сопровождение", "tag": "Регулярное развитие", "price": "90 000 ₽", "per": "в месяц", "term": "от 3 месяцев", "for": "Нужна постоянная команда развития без найма в штат.",
      "pts": ["До 30 часов в месяц", "Новый функционал, интеграции, автоматизация", "Постановка задач и контроль подрядчиков", "Еженедельный созвон и ежемесячный отчёт"], "rec": False, "amount": 90000},
     {"name": "Партнёрство в росте", "tag": "Рекомендую", "price": "70 000 ₽", "per": "в месяц + 7% от прироста выручки", "term": "от 6 месяцев", "for": "Хотите расти и платить за результат, а не за часы.",
-     "pts": ["Всё, что входит в «Сопровождение»", "Ответственность за рост конверсии и среднего чека", "Прирост считается к базе за 3–6 месяцев с учётом сезонности", "Бонус за результат — не более 150 000 ₽ в месяц", "Прозрачный ежемесячный отчёт: база, факт, прирост"], "rec": True, "amount": 70000},
+     "pts": ["Всё, что входит в «Сопровождение»", "Ответственность за рост конверсии и среднего чека", "Прирост считается к базе за 3–6 месяцев с учётом сезонности", "Бонус начисляется только с прироста — если роста нет, вы платите только фикс", "Прозрачный ежемесячный отчёт: база, факт, прирост"], "rec": True, "amount": 70000},
     {"name": "Пилотный проект", "tag": "Быстрый старт", "price": "180 000 ₽", "per": "за проект", "term": "4–6 недель", "for": "Хотите сначала увидеть результат на одной задаче.",
      "pts": ["Глубокий аудит воронки и аналитики", "Внедрение 3–5 улучшений конверсии", "Замер до и после", "Стоимость засчитывается при переходе в «Партнёрство в росте»"], "rec": False, "amount": 180000}]},
  "en": {"title": "Engagement models", "intro": "Three ways to work together. In Growth Partnership most of my reward depends on results: I earn more only when you do.",
@@ -122,7 +122,7 @@ FORMATS = {
     {"name": "Retainer", "tag": "Ongoing development", "price": "90 000 ₽", "per": "per month", "term": "3 months minimum", "for": "You need a steady growth team without hiring.",
      "pts": ["Up to 30 hours a month", "New features, integrations, automation", "Contractor management", "Weekly call and monthly report"], "rec": False, "amount": 90000},
     {"name": "Growth Partnership", "tag": "Recommended", "price": "70 000 ₽", "per": "per month + 7% of revenue growth", "term": "6 months minimum", "for": "You want to grow and pay for results, not hours.",
-     "pts": ["Everything in Retainer", "Ownership of conversion and AOV growth", "Growth measured vs a seasonally adjusted 3–6 month baseline", "Performance fee capped at 150 000 ₽ a month", "Transparent monthly report"], "rec": True, "amount": 70000},
+     "pts": ["Everything in Retainer", "Ownership of conversion and AOV growth", "Growth measured vs a seasonally adjusted 3–6 month baseline", "The fee applies only to growth — no growth, you pay only the fixed fee", "Transparent monthly report"], "rec": True, "amount": 70000},
     {"name": "Sprint", "tag": "Quick start", "price": "180 000 ₽", "per": "per project", "term": "4–6 weeks", "for": "You want to see results on one focused project first.",
      "pts": ["Deep funnel and analytics audit", "3–5 conversion improvements shipped", "Before/after measurement", "Credited towards Growth Partnership"], "rec": False, "amount": 180000}]},
 }
