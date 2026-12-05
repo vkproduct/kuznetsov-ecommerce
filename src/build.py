@@ -21,13 +21,13 @@ T = {
         "faq": "Частые вопросы", "other": "Другие услуги", "name": "Имя", "contact_f": "Telegram или email", "msg": "Расскажите о задаче",
         "send": "Отправить", "sent": "Спасибо! Отвечу в течение дня.", "err": "Не отправилось. Напишите в Telegram.",
         "consent": "Отправляя форму, вы соглашаетесь на обработку данных для ответа на заявку.",
-        "svc_path": "uslugi", "switch": "EN", "prefix": "", "lead": "Фрилансер в e-commerce: создание и развитие интернет-магазинов, аудит, аналитика"},
+        "eyebrow": "E-commerce · Продукт · Аналитика", "svc_path": "uslugi", "switch": "EN", "prefix": "", "lead": "Фрилансер в e-commerce: создание и развитие интернет-магазинов, аудит, аналитика"},
  "en": {"home": "Home", "services": "Services", "portfolio": "Portfolio", "about": "About", "contact": "Contact",
         "from": "from", "order": "Discuss a project", "more": "Learn more", "includes": "What's included", "packages": "Packages & pricing",
         "faq": "FAQ", "other": "Other services", "name": "Name", "contact_f": "Telegram or email", "msg": "Tell me about your project",
         "send": "Send", "sent": "Thanks! I'll reply within a day.", "err": "Something went wrong. Message me on Telegram.",
         "consent": "By submitting you agree to the processing of your data to reply to your request.",
-        "svc_path": "services", "switch": "RU", "prefix": "/en", "lead": "Freelance e-commerce product manager: store development, growth, audits and analytics"},
+        "eyebrow": "E-commerce · Product · Analytics", "svc_path": "services", "switch": "RU", "prefix": "/en", "lead": "Freelance e-commerce product manager: store development, growth, audits and analytics"},
 }
 
 def svc_url(s, lang):
@@ -58,12 +58,14 @@ def page(lang, path, alt_path, title, desc, body, schema, og_type="website"):
 <meta property="og:locale" content="{'ru_RU' if lang=='ru' else 'en_US'}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/playfair-display-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/style.css">
 {ld}
 </head>
 <body>
 <header class="top"><div class="wrap row">
-<a class="logo" href="{t['prefix']}/">{BRAND}</a>
+<a class="logo" href="{t['prefix']}/" aria-label="{BRAND}"><span class="lw">Kuznetsov</span><span class="ls">Ecommerce Studio</span></a>
 <nav>{nav}<a class="lang" href="{alt_path}" hreflang="{'en' if lang=='ru' else 'ru'}">{t['switch']}</a></nav>
 </div></header>
 <main>
@@ -105,36 +107,38 @@ def person(lang):
 def home(lang):
     t = T[lang]; L = lang
     if L == "ru":
-        h1 = "Создание и развитие интернет-магазинов"
+        h1 = "Интернет-магазины, которые <em>продают</em>"
         sub = "15+ лет в e-commerce. Строил и развивал официальные магазины Tefal, Moulinex, Nestlé Purina, Nintendo, Hansgrohe. Сейчас создаю маркетплейс с нуля для суперприложения Namba One."
         title = "Kuznetsov Ecommerce Studio — создание и развитие интернет-магазинов"
         desc = "Фрилансер в e-commerce с опытом 15+ лет: создание интернет-магазинов под ключ, ведение и развитие, аудит, настройка GA4 и Метрики, ТЗ. Tefal, Nintendo, Nestlé."
         about = """<p>Больше 15 лет занимаюсь e-commerce и продакт-менеджментом, есть MBA. В роли Project и Product Manager запускал и развивал официальные интернет-магазины Tefal, Moulinex, Nestlé Purina, Nintendo, Hansgrohe, Mavi, Alpika, а также магазин «Акватории» — одного из ведущих дистрибьюторов сантехники в Казахстане.</p>
 <p>Сейчас строю маркетплейс с нуля в мобильном суперприложении Namba One. Раньше был сооснователем студии решений для продавцов на Shopify и Ecwid с рынком в США — студию купил крупный игрок рынка. Есть актуальный сертификат Google по Google Analytics.</p>
 <p>Работаю удалённо с заказчиками из России, Казахстана, Кыргызстана, Узбекистана и других стран.</p>"""
+        lead = "15 лет строю e-commerce для <em>мировых брендов</em>. Теперь — для вашего бизнеса."
         stats = [("15+", "лет в e-commerce"), ("9", "крупных магазинов и маркетплейсов"), ("MBA", "и сертификат Google Analytics")]
     else:
-        h1 = "I build and grow online stores"
+        h1 = "Online stores that <em>sell</em>"
         sub = "15+ years in e-commerce. Built and grew official stores for Tefal, Moulinex, Nestlé Purina, Nintendo and Hansgrohe. Now building a marketplace from scratch for the Namba One super app."
         title = "Kuznetsov Ecommerce Studio — E-commerce Store Development & Growth"
         desc = "Freelance e-commerce expert with 15+ years: store development, growth, audits, GA4 setup and product specs. Tefal, Nintendo, Nestlé Purina."
         about = """<p>15+ years in e-commerce and product management, MBA. As Project and Product Manager I launched and grew official online stores for Tefal, Moulinex, Nestlé Purina, Nintendo, Hansgrohe, Mavi, Alpika and Aquatoria, a leading plumbing distributor in Kazakhstan.</p>
 <p>Today I'm building a marketplace from scratch inside the Namba One super app. Previously I co-founded a studio building tools for Shopify and Ecwid merchants in the US, later acquired by a major market player. Google Analytics certified.</p>"""
+        lead = "15 years building e-commerce for <em>global brands</em>. Now for your business."
         stats = [("15+", "years in e-commerce"), ("9", "major stores & marketplaces"), ("MBA", "+ Google Analytics certified")]
-    cards = "".join(f"""<article class="card"><h3><a href="{svc_url(s,L)}">{E(s[L]['name'])}</a></h3><p>{E(s[L]['short'])}</p><p class="price">{t['from']} {price(s['price'],L)}</p><a class="more" href="{svc_url(s,L)}">{t['more']} →</a></article>""" for s in SERVICES)
-    port = "".join(f"""<article class="case"><img src="/img/portfolio/{p['id']}.webp" alt="{E(p[L][0])} — {E(p[L][1])}" loading="lazy" width="800" height="500"><div><h3>{E(p[L][0])}</h3><p class="muted">{E(p[L][1])}</p><p>{E(p[L][2])}</p></div></article>""" for p in PORTFOLIO)
+    cards = "".join(f"""<a class="item" href="{svc_url(s,L)}"><span class="n">{i:02d}</span><h3>{E(s[L]['name'])}</h3><p>{E(s[L]['short'])}</p><span class="p">{t['from']} {price(s['price'],L)}</span><span class="ar">→</span></a>""" for i, s in enumerate(SERVICES, 1))
+    port = "".join(f"""<article class="case"><img src="/img/portfolio/{p['id']}.webp" alt="{E(p[L][0])} — {E(p[L][1])}" loading="lazy" width="800" height="600"><div><h3>{E(p[L][0])}</h3><p class="muted">{E(p[L][1])}</p><p>{E(p[L][2])}</p></div></article>""" for p in PORTFOLIO)
     st = "".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in stats)
-    body = f"""<section class="hero"><div class="wrap">
-<p class="eyebrow">{t['lead']}</p>
+    body = f"""<section class="hero dark"><div class="wrap">
+<p class="eyebrow">{t['eyebrow']}</p>
 <h1>{h1}</h1>
 <p class="sub">{sub}</p>
-<p><a class="btn" href="#contact">{t['order']}</a> <a class="btn ghost" href="#services">{t['services']}</a></p>
+<div class="cta"><a class="btn" href="#contact">{t['order']}</a><a class="btn ghost" href="#services">{t['services']}</a></div>
 <div class="stats">{st}</div>
-<p class="brands">{' · '.join(E(b) for b in BRANDS)}</p>
+<p class="brands">{''.join(f'<span>{E(b)}</span>' for b in BRANDS)}</p>
 </div></section>
-<section id="services" class="sec"><div class="wrap"><h2>{t['services']}</h2><div class="grid">{cards}</div></div></section>
-<section id="portfolio" class="sec alt"><div class="wrap"><h2>{t['portfolio']}</h2><div class="cases">{port}</div></div></section>
-<section id="about" class="sec"><div class="wrap narrow"><h2>{t['about']}</h2>{about}</div></section>
+<section id="services" class="sec"><div class="wrap"><div class="sec-head"><h2><span class="kicker">01</span>{t['services']}</h2></div><div class="svc">{cards}</div></div></section>
+<section id="portfolio" class="sec alt"><div class="wrap"><div class="sec-head"><h2><span class="kicker">02</span>{t['portfolio']}</h2></div><div class="cases">{port}</div></div></section>
+<section id="about" class="sec"><div class="wrap"><div class="sec-head"><h2><span class="kicker">03</span>{t['about']}</h2></div><div class="about"><p class="lead">{lead}</p><div>{about}</div></div></div></section>
 {form(L)}"""
     path = "/" if L == "ru" else "/en/"
     alt = "/en/" if L == "ru" else "/"
@@ -155,9 +159,9 @@ def service(s, lang):
     crumbs = f'<nav class="crumbs" aria-label="breadcrumbs"><a href="{t["prefix"]}/">{t["home"]}</a> › <a href="{t["prefix"]}/#services">{t["services"]}</a> › <span>{E(d["name"])}</span></nav>'
     proof = ("Опыт: официальные магазины Tefal, Moulinex, Nestlé Purina, Nintendo, Hansgrohe и маркетплейс Namba One." if L == "ru"
              else "Experience: official stores of Tefal, Moulinex, Nestlé Purina, Nintendo, Hansgrohe and the Namba One marketplace.")
-    body = f"""<section class="hero small"><div class="wrap">{crumbs}
+    body = f"""<section class="hero small dark"><div class="wrap">{crumbs}
 <h1>{E(d['h1'])}</h1><p class="sub">{E(d['intro'])}</p><p class="muted">{proof}</p>
-<p><a class="btn" href="#contact">{t['order']}</a> <span class="price inline">{t['from']} {price(s['price'],L)}</span></p></div></section>
+<p class="cta"><a class="btn" href="#contact">{t['order']}</a> <span class="price inline">{t['from']} {price(s['price'],L)}</span></p></div></section>
 <section class="sec"><div class="wrap narrow"><h2>{t['includes']}</h2><ul class="check">{inc}</ul></div></section>
 <section class="sec alt"><div class="wrap"><h2>{t['packages']}</h2><div class="grid three">{pk}</div></div></section>
 {f'<section class="sec"><div class="wrap narrow"><h2>{t["faq"]}</h2>{faq}</div></section>' if faq else ''}
@@ -200,5 +204,6 @@ for sub in ("css", "js", "img/portfolio"):
     os.makedirs(f"{OUT}/{sub}", exist_ok=True)
 shutil.copy(os.path.join(HERE, "style.css"), f"{OUT}/css/style.css")
 shutil.copy(os.path.join(HERE, "form.js"), f"{OUT}/js/form.js")
-open(f"{OUT}/favicon.svg", "w").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#111"/><text x="32" y="42" font-family="Arial" font-size="28" font-weight="700" fill="#fff" text-anchor="middle">VK</text></svg>')
+shutil.copytree(os.path.join(HERE, "fonts"), f"{OUT}/fonts", dirs_exist_ok=True)
+open(f"{OUT}/favicon.svg", "w").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0f0f0e"/><text x="32" y="44" font-family="Georgia,serif" font-size="34" fill="#f6f4ef" text-anchor="middle">K</text></svg>')
 print(len(pages), "pages")
