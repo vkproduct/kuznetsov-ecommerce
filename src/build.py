@@ -240,7 +240,7 @@ for sub in ("css", "js", "img/portfolio"):
 shutil.copy(os.path.join(HERE, "style.css"), f"{OUT}/css/style.css")
 shutil.copy(os.path.join(HERE, "form.js"), f"{OUT}/js/form.js")
 shutil.copytree(os.path.join(HERE, "fonts"), f"{OUT}/fonts", dirs_exist_ok=True)
-open(f"{OUT}/_redirects", "w").write("/uslugi/vedenie-internet-magazina/ /#formats 301\n/uslugi/audit-internet-magazina/ /#formats 301\n/uslugi/audit-kartochek-tovara/ /#formats 301\n/en/services/ecommerce-product-management/ /en/#formats 301\n/en/services/ecommerce-audit/ /en/#formats 301\n/en/services/marketplace-listing-audit/ /en/#formats 301\n")
+open(f"{OUT}/_redirects", "w").write("/uslugi/nastrojka-analitiki/ /uslugi/nastrojka-google-analytics-4/ 301\n/uslugi/vedenie-internet-magazina/ /#formats 301\n/uslugi/audit-internet-magazina/ /#formats 301\n/uslugi/audit-kartochek-tovara/ /#formats 301\n/en/services/ecommerce-product-management/ /en/#formats 301\n/en/services/ecommerce-audit/ /en/#formats 301\n/en/services/marketplace-listing-audit/ /en/#formats 301\n")
 open(f"{OUT}/_headers", "w").write("/private/*\n  X-Robots-Tag: noindex, nofollow, noarchive\n")
 open(f"{OUT}/favicon.svg", "w").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0f0f0e"/><text x="32" y="44" font-family="Georgia,serif" font-size="34" fill="#f6f4ef" text-anchor="middle">K</text></svg>')
 print(len(pages), "pages")
