@@ -1,4 +1,4 @@
-# Kuznetsov Ecommerce Studio — сайт vadimkuznetsov.com (RU/EN)
+# Kuznetsov Ecommerce Studio — сайт kuznetsovecommerce.com (RU/EN)
 
 ## Что заменить перед запуском
 1. `site_build/data.py`: FORM_ENDPOINT (форма; бесплатно через formspree.io), TELEGRAM, EMAIL, KWORK. Затем `python3 build.py`.

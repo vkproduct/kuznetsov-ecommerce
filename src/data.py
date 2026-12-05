@@ -1,9 +1,9 @@
 BRAND = "Kuznetsov Ecommerce Studio"
 NOINDEX = True  # поставить False, когда заглушки заменены
-DOMAIN = "https://vadimkuznetsov.com"
+DOMAIN = "https://kuznetsovecommerce.com"
 FORM_ENDPOINT = "https://formspree.io/f/YOUR_FORM_ID"  # заменить
 TELEGRAM = "https://t.me/YOUR_TELEGRAM"               # заменить
-EMAIL = "hello@vadimkuznetsov.com"                    # заменить при необходимости
+EMAIL = "hello@kuznetsovecommerce.com"                    # заменить при необходимости
 KWORK = "https://kwork.ru/user/YOUR_LOGIN"            # заменить
 
 BRANDS = ["Tefal", "Moulinex", "Nestlé Purina", "Nintendo", "Hansgrohe", "Mavi", "Alpika", "Акватория", "Namba One"]
