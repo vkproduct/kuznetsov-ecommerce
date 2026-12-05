@@ -112,6 +112,7 @@ summary:after{content:"+";float:right;color:var(--gold)}details[open] summary:af
 .hp{position:absolute;left:-9999px}.status{min-height:1em;color:var(--gold)}.links{margin-top:50px;display:flex;gap:12px;flex-wrap:wrap}
 
 .foot{background:var(--ink);color:rgba(246,244,239,.45);padding:40px 0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;border-top:1px solid rgba(246,244,239,.1)}
+.foot .legal{text-transform:none;letter-spacing:0;font-size:12px;line-height:1.7;max-width:900px;margin:0 0 24px;color:rgba(246,244,239,.4)}
 .foot a:hover{color:var(--paper)}
 
 

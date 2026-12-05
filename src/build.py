@@ -21,13 +21,13 @@ T = {
         "faq": "Частые вопросы", "other": "Другие услуги", "name": "Имя", "contact_f": "Telegram или email", "msg": "Расскажите о задаче",
         "send": "Отправить", "sent": "Спасибо! Отвечу в течение дня.", "err": "Не отправилось. Напишите в Telegram.",
         "consent": "Отправляя форму, вы соглашаетесь на обработку данных для ответа на заявку.",
-        "eyebrow": "E-commerce · Продукт · Аналитика", "svc_path": "uslugi", "switch": "EN", "prefix": "", "lead": "Фрилансер в e-commerce: создание и развитие интернет-магазинов, аудит, аналитика"},
+        "eyebrow": "E-commerce · Продукт · Аналитика", "legal": "Все упомянутые на сайте названия компаний, брендов, товарные знаки, знаки обслуживания, логотипы и изображения являются собственностью их правообладателей. Они используются исключительно в информационных целях — для описания профессионального опыта автора, полученного в рамках работы над проектами в качестве сотрудника или подрядчика. Упоминание не означает, что правообладатели являются партнёрами, спонсорами или заказчиками Kuznetsov Ecommerce Studio, одобряют её услуги или как-либо связаны с ней. Сайт не является официальным представительством ни одного из упомянутых брендов. Скриншоты проектов приведены для иллюстрации выполненных работ и могут не отражать их текущий вид. Если вы правообладатель и считаете, что материалы на сайте нарушают ваши права, напишите на {EMAIL} — материал будет скорректирован или удалён в кратчайший срок. Информация о ценах носит ознакомительный характер и не является публичной офертой.", "svc_path": "uslugi", "switch": "EN", "prefix": "", "lead": "Фрилансер в e-commerce: создание и развитие интернет-магазинов, аудит, аналитика"},
  "en": {"home": "Home", "services": "Services", "portfolio": "Portfolio", "about": "About", "contact": "Contact",
         "from": "from", "order": "Discuss a project", "more": "Learn more", "includes": "What's included", "packages": "Packages & pricing",
         "faq": "FAQ", "other": "Other services", "name": "Name", "contact_f": "Telegram or email", "msg": "Tell me about your project",
         "send": "Send", "sent": "Thanks! I'll reply within a day.", "err": "Something went wrong. Message me on Telegram.",
         "consent": "By submitting you agree to the processing of your data to reply to your request.",
-        "eyebrow": "E-commerce · Product · Analytics", "svc_path": "services", "switch": "RU", "prefix": "/en", "lead": "Freelance e-commerce product manager: store development, growth, audits and analytics"},
+        "eyebrow": "E-commerce · Product · Analytics", "legal": "All company names, brands, trademarks, service marks, logos and images mentioned on this website are the property of their respective owners. They are used for informational purposes only, to describe the author's professional experience gained while working on these projects as an employee or contractor. Their use does not imply that the owners are partners, sponsors or clients of Kuznetsov Ecommerce Studio, endorse its services, or are affiliated with it in any way. This website is not an official representative of any of the brands mentioned. Project screenshots illustrate work performed and may not reflect the current state of those products. If you are a rights holder and believe any material here infringes your rights, please contact {EMAIL} and it will be corrected or removed promptly. Prices are for reference only and do not constitute a public offer.", "svc_path": "services", "switch": "RU", "prefix": "/en", "lead": "Freelance e-commerce product manager: store development, growth, audits and analytics"},
 }
 
 def svc_url(s, lang):
@@ -72,6 +72,7 @@ def page(lang, path, alt_path, title, desc, body, schema, og_type="website"):
 {body}
 </main>
 <footer class="foot"><div class="wrap">
+<p class="legal">{t['legal'].replace('{EMAIL}', f'<a href="mailto:{EMAIL}">{EMAIL}</a>')}</p>
 <p>© 2026 {BRAND} · Vadim Kuznetsov · <a href="{TELEGRAM}" rel="noopener">Telegram</a> · <a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="{KWORK}" rel="noopener">Kwork</a></p>
 </div></footer>
 <script src="/js/form.js" defer></script>
