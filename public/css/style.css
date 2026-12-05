@@ -186,3 +186,5 @@ body{font-weight:400;letter-spacing:0}
 .logo .lw{margin-right:-.34em}
 .logo .ls{display:flex;justify-content:space-between;letter-spacing:0!important;margin-top:7px}
 .logo .ls i{font-style:normal}
+
+.svc .p small{display:block;font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-top:4px}
