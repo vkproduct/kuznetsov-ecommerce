@@ -21,4 +21,4 @@
 - Сборка локально: `python3 src/build.py`; флаг NOINDEX в src/data.py.
 - Framework preset: None. Build command: пусто. Build output directory: `public`.
 - Каждый push в `main` автоматически публикует сайт.
-- Исходники генератора в `src/`. Сейчас `public/` закрыт от индексации (robots.txt Disallow + meta noindex) до замены заглушек.
+- Исходники генератора в `src/`. Индексация открыта (NOINDEX = False в src/data.py).

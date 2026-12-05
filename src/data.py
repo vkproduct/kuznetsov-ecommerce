@@ -1,5 +1,5 @@
 BRAND = "Kuznetsov Ecommerce Studio"
-NOINDEX = True  # поставить False, когда заглушки заменены
+NOINDEX = False
 DOMAIN = "https://kuznetsovecommerce.com"
 FORM_ENDPOINT = "https://formspree.io/f/YOUR_FORM_ID"  # заменить
 TELEGRAM = "https://t.me/YOUR_TELEGRAM"               # заменить
