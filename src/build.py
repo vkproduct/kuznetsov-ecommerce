@@ -129,7 +129,7 @@ FORMATS = {
 
 def formats(L):
     F = FORMATS[L]; t = T[L]
-    cards = "".join(f"""<div class="fmt{' rec' if it['rec'] else ''}"><p class="tag">{E(it['tag'])}</p><h3>{E(it['name'])}</h3><p class="fp">{it['price']}</p><p class="per">{E(it['per'])}</p><p class="for">{E(it['for'])}</p><ul>{''.join(f'<li>{E(x)}</li>' for x in it['pts'])}</ul><p class="term">{E(it['term'])}</p><a class="btn{'' if it['rec'] else ' ghost'}" href="#contact">{t['order']}</a></div>""" for it in F["items"])
+    cards = "".join(f"""<div class="fmt{' rec' if it['rec'] else ''}"><p class="tag">{E(it['tag'])}</p><h3>{E(it['name'])}</h3><p class="fp">{it['price']}</p><p class="per">{E(it['per'])}</p><p class="for">{E(it['for'])}</p><ul>{''.join(f'<li>{E(x)}</li>' for x in it['pts'])}</ul><a class="btn{'' if it['rec'] else ' ghost'}" href="#contact">{t['order']}</a></div>""" for it in F["items"])
     return f"""<section id="formats" class="sec dark-sec"><div class="wrap"><div class="sec-head"><h2><span class="kicker">02</span>{F['title']}</h2><p class="sub">{E(F['intro'])}</p></div><div class="fmts">{cards}</div><p class="fnote">{E(F['note'])}</p></div></section>"""
 
 def home(lang):

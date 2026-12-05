@@ -151,11 +151,11 @@ body{font-weight:400;letter-spacing:0}
 .fmt .fp{font-size:44px;font-weight:300;letter-spacing:-.03em;margin:0;line-height:1}
 .fmt .per{font-size:14px;color:rgba(246,244,239,.6);margin:10px 0 26px;min-height:42px}
 .fmt .for{color:rgba(246,244,239,.85);margin:0 0 22px;font-size:16px}
-.fmt ul{list-style:none;padding:0;margin:0 0 28px;border-top:1px solid rgba(246,244,239,.12)}
+.fmt ul{list-style:none;padding:0;margin:0 0 36px;border-top:1px solid rgba(246,244,239,.12)}
 .fmt li{padding:13px 0 13px 26px;border-bottom:1px solid rgba(246,244,239,.12);position:relative;font-size:15px;color:rgba(246,244,239,.8)}
 .fmt li:before{content:"";position:absolute;left:0;top:24px;width:12px;height:1px;background:var(--gold)}
 .fmt .term{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(246,244,239,.5);margin:auto 0 22px}
-.fmt .btn{text-align:center;background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.fmt .btn{margin-top:auto;text-align:center;background:var(--paper);color:var(--ink);border-color:var(--paper)}
 .fmt .btn:hover{background:transparent;color:var(--paper)}
 .fmt .btn.ghost{background:transparent;color:var(--paper);border-color:rgba(246,244,239,.4)}
 .fmt .btn.ghost:hover{background:var(--paper);color:var(--ink)}
