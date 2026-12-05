@@ -130,24 +130,24 @@ FORMATS = {
 def formats(L):
     F = FORMATS[L]; t = T[L]
     cards = "".join(f"""<div class="fmt{' rec' if it['rec'] else ''}"><p class="tag">{E(it['tag'])}</p><h3>{E(it['name'])}</h3><p class="fp">{it['price']}</p><p class="per">{E(it['per'])}</p><p class="for">{E(it['for'])}</p><ul>{''.join(f'<li>{E(x)}</li>' for x in it['pts'])}</ul><a class="btn{'' if it['rec'] else ' ghost'}" href="#contact">{t['order']}</a></div>""" for it in F["items"])
-    return f"""<section id="formats" class="sec dark-sec"><div class="wrap"><div class="sec-head"><h2><span class="kicker">02</span>{F['title']}</h2><p class="sub">{E(F['intro'])}</p></div><div class="fmts">{cards}</div><p class="fnote">{E(F['note'])}</p></div></section>"""
+    return f"""<section id="formats" class="sec dark-sec"><div class="wrap"><div class="sec-head"><h2><span class="kicker">02</span>{F['title']}</h2><p class="sub">{E(F['intro'])}</p></div><div class="fmts">{cards}</div><p class="fnote">{E(F['note'])} <a href="{SUPPORT[L]['path']}">{SUPPORT[L]['name']} →</a></p></div></section>"""
 
 def home(lang):
     t = T[lang]; L = lang
     if L == "ru":
-        h1 = "Интернет-магазины, которые <em>продают</em>"
+        h1 = "Создание и развитие интернет-магазинов, которые <em>продают</em>"
         sub = "15+ лет в e-commerce. Строил и развивал официальные магазины Tefal, Moulinex, Nestlé Purina, Nintendo, Hansgrohe. Сейчас создаю маркетплейс с нуля для суперприложения Namba One."
-        title = "Kuznetsov Ecommerce Studio — создание и развитие интернет-магазинов"
-        desc = "Фрилансер в e-commerce с опытом 15+ лет: создание интернет-магазинов под ключ, ведение и развитие, аудит, настройка GA4 и Метрики, ТЗ. Tefal, Nintendo, Nestlé."
+        title = "Создание интернет-магазина под ключ, поддержка и развитие — Kuznetsov Ecommerce"
+        desc = "Создание интернет-магазина под ключ на 1С-Битрикс, Shop-Script и Shopify, поддержка и развитие магазина, настройка Яндекс Метрики и GA4, создание маркетплейса. 15+ лет в e-commerce: Tefal, Nintendo, Nestlé."
         about = """<p>Больше 15 лет занимаюсь e-commerce и продакт-менеджментом, есть MBA в маркетинге. В роли Project и Product Manager запускал и развивал официальные интернет-магазины Tefal, Moulinex, Nestlé Purina, Nintendo, Hansgrohe, Mavi, Alpika, а также магазин «Акватории» — одного из ведущих дистрибьюторов сантехники в Казахстане.</p>
 <p>Сейчас строю маркетплейс с нуля в мобильном суперприложении Namba One. Раньше был сооснователем студии решений для продавцов на Shopify и Ecwid с рынком в США — студию купил крупный игрок рынка. Имею официальные профессиональные сертификаты Microsoft AI Product Management и Google Analytics.</p>
 <p>Работаю удалённо с заказчиками из России, Казахстана, Кыргызстана, Узбекистана и других стран.</p>"""
         lead = "15 лет строю e-commerce для <em>мировых брендов</em>. Теперь — для вашего бизнеса."
         stats = [("15+", "лет в e-commerce"), ("10", "официальных интернет-магазинов западных брендов, дистрибьюторской компании, международного маркетплейса и премиального ресторана"), ("MBA", "в маркетинге, а также официальные профессиональные сертификаты Microsoft AI Product Management и Google Analytics")]
     else:
-        h1 = "Online stores that <em>sell</em>"
+        h1 = "Building and growing online stores that <em>sell</em>"
         sub = "15+ years in e-commerce. Built and grew official stores for Tefal, Moulinex, Nestlé Purina, Nintendo and Hansgrohe. Now building a marketplace from scratch for the Namba One super app."
-        title = "Kuznetsov Ecommerce Studio — E-commerce Store Development & Growth"
+        title = "E-commerce Store Development, Support & Growth — Kuznetsov Ecommerce Studio"
         desc = "Freelance e-commerce expert with 15+ years: store development, growth, audits, GA4 setup and product specs. Tefal, Nintendo, Nestlé Purina."
         about = """<p>15+ years in e-commerce and product management, MBA in Marketing. As Project and Product Manager I launched and grew official online stores for Tefal, Moulinex, Nestlé Purina, Nintendo, Hansgrohe, Mavi, Alpika and Aquatoria, a leading plumbing distributor in Kazakhstan.</p>
 <p>Today I'm building a marketplace from scratch inside the Namba One super app. Previously I co-founded a studio building tools for Shopify and Ecwid merchants in the US, later acquired by a major market player. Official professional certificates in Microsoft AI Product Management and Google Analytics.</p>"""
@@ -184,6 +184,43 @@ def home(lang):
                    "itemOffered": {"@type": "Service", "name": s[L]["name"], "url": DOMAIN + svc_url(s, L)}} for s in SERVICES]}}
     return path, alt, page(L, path, alt, title, desc, body, [person(L), offers, {"@context": "https://schema.org", "@type": "WebSite", "url": DOMAIN, "name": BRAND, "inLanguage": L}])
 
+
+SUPPORT = {
+ "ru": {"path": "/uslugi/podderzhka-i-razvitie-internet-magazina/", "name": "Поддержка и развитие интернет-магазина",
+   "title": "Поддержка и развитие интернет-магазина: ведение, доработка, аудит — Kuznetsov Ecommerce Studio",
+   "desc": "Поддержка и развитие интернет-магазина на 1С-Битрикс, Shop-Script, Shopify: ведение, техническая поддержка и доработка, аудит интернет-магазина и рост конверсии. От 70 000 ₽ в месяц.",
+   "h1": "Поддержка и развитие интернет-магазина",
+   "intro": "Беру на себя ведение и развитие интернет-магазина как менеджер по продукту и проекту: доработки, новый функционал, интеграции, подрядчики и рост конверсии. Вы получаете результат в цифрах, а не часы работы.",
+   "seo": [("Ведение интернет-магазина и техническая поддержка", ["Поддержка интернет-магазина — это не только исправление ошибок. Я отвечаю за развитие магазина: решаю, какие доработки интернет-магазина дадут больше выручки, ставлю задачи разработчикам и дизайнерам, проверяю результат в аналитике.", "Работаю с интернет-магазинами на 1С-Битрикс, Shop-Script, Shopify и других платформах, в том числе с поддержкой интернет-магазина на Битрикс и интеграцией с 1С."]),
+           ("Аудит интернет-магазина и рост конверсии", ["Развитие интернет-магазина начинается с аудита: разбираю воронку, юзабилити, карточку товара, корзину и оформление заказа и нахожу места, где магазин теряет деньги.", "Затем внедряю самые прибыльные улучшения и измеряю результат. Так можно повысить конверсию интернет-магазина без увеличения рекламного бюджета."])],
+   "faq": [("Чем поддержка отличается от развития интернет-магазина?", "Техническая поддержка чинит то, что сломалось. Развитие интернет-магазина — это ответственность за рост: какие доработки внедрять, в каком порядке и как это отражается на выручке."),
+           ("Сколько стоит поддержка интернет-магазина?", "Сопровождение — 90 000 ₽ в месяц. Партнёрство в росте — 70 000 ₽ в месяц плюс 7% от прироста выручки. Проект «Рост конверсии» с аудитом и внедрением улучшений — 180 000 ₽."),
+           ("Делаете аудит интернет-магазина отдельно?", "Аудит интернет-магазина входит в проект «Рост конверсии»: вместе с разбором проблем внедряю самые прибыльные улучшения и показываю результат в цифрах.")]},
+ "en": {"path": "/en/services/ecommerce-support-and-growth/", "name": "E-commerce support & growth",
+   "title": "Online Store Support, Development & Growth | Kuznetsov Ecommerce Studio",
+   "desc": "Ongoing online store support and growth: development, improvements, store audits and conversion optimisation.",
+   "h1": "Online store support and growth",
+   "intro": "I take ownership of your store's growth as product and project manager: improvements, new features, integrations, contractors and conversion.",
+   "seo": [], "faq": []},
+}
+
+def support_page(L):
+    S = SUPPORT[L]; t = T[L]; alt = SUPPORT["en" if L == "ru" else "ru"]["path"]
+    crumbs = f'<nav class="crumbs" aria-label="breadcrumbs"><a href="{t["prefix"]}/">{t["home"]}</a> › <span>{E(S["name"])}</span></nav>'
+    seo = "".join(f'<section class="sec seo-text"><div class="wrap narrow"><h2>{E(h)}</h2>' + "".join(f"<p>{E(p)}</p>" for p in ps) + "</div></section>" for h, ps in S["seo"])
+    faq = "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in S["faq"])
+    body = f"""<section class="hero small dark"><div class="wrap">{crumbs}<h1>{E(S['h1'])}</h1><p class="sub">{E(S['intro'])}</p><p class="cta"><a class="btn" href="#contact">{t['order']}</a></p></div></section>
+{formats(L)}{seo}{f'<section class="sec"><div class="wrap narrow"><h2>{t["faq"]}</h2>{faq}</div></section>' if faq else ''}{form(L)}"""
+    schema = [{"@context": "https://schema.org", "@type": "Service", "name": S["name"], "description": S["desc"], "url": DOMAIN + S["path"],
+               "provider": {"@type": "Organization", "name": BRAND, "url": DOMAIN},
+               "offers": [{"@type": "Offer", "name": it["name"], "price": it["amount"], "priceCurrency": "RUB", "description": it["per"]} for it in FORMATS[L]["items"]]},
+              {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                  {"@type": "ListItem", "position": 1, "name": t["home"], "item": DOMAIN + t["prefix"] + "/"},
+                  {"@type": "ListItem", "position": 2, "name": S["name"], "item": DOMAIN + S["path"]}]}]
+    if S["faq"]:
+        schema.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in S["faq"]]})
+    return S["path"], alt, page(L, S["path"], alt, S["title"], S["desc"], body, schema)
+
 def service(s, lang):
     t = T[lang]; d = s[lang]; L = lang
     path = svc_url(s, L); alt = svc_url(s, "en" if L == "ru" else "ru")
@@ -196,8 +233,9 @@ def service(s, lang):
              else "Experience: official stores of Tefal, Moulinex, Nestlé Purina, Nintendo, Hansgrohe and the Namba One marketplace.")
     body = f"""<section class="hero small dark"><div class="wrap">{crumbs}
 <h1>{E(d['h1'])}</h1><p class="sub">{E(d['intro'])}</p><p class="muted">{proof}</p>
-<p class="cta"><a class="btn" href="#contact">{t['order']}</a> <span class="price inline">{t['from']} {price(s['price'],L)}</span></p></div></section>
+<p class="cta"><a class="btn" href="#contact">{t['order']}</a> <span class="price inline">{'' if s.get('show_price') else t['from'] + ' '}{price(s['price'],L)}{(' <small>' + s['price_note'][L] + '</small>') if s.get('price_note') else ''}</span></p></div></section>
 <section class="sec"><div class="wrap narrow"><h2>{t['includes']}</h2><ul class="check">{inc}</ul></div></section>
+{''.join(f'<section class="sec seo-text"><div class="wrap narrow"><h2>{E(h)}</h2>' + ''.join(f'<p>{E(p)}</p>' for p in ps) + '</div></section>' for h, ps in d.get('seo', []))}
 <section class="sec alt"><div class="wrap"><h2>{t['packages']}</h2><div class="grid three">{pk}</div></div></section>
 {f'<section class="sec"><div class="wrap narrow"><h2>{t["faq"]}</h2>{faq}</div></section>' if faq else ''}
 <section class="sec"><div class="wrap narrow"><h2>{t['other']}</h2><ul class="links-list">{other}</ul></div></section>
@@ -215,7 +253,7 @@ def service(s, lang):
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in d["faq"]]})
     return path, alt, page(L, path, alt, d["title"], d["desc"], body, schema)
 
-pages = [home("ru"), home("en")] + [service(s, l) for s in SERVICES for l in ("ru", "en")]
+pages = [home("ru"), home("en"), support_page("ru"), support_page("en")] + [service(s, l) for s in SERVICES for l in ("ru", "en")]
 urls = []
 for path, alt, content in pages:
     d = os.path.join(OUT, path.strip("/"))
@@ -240,7 +278,7 @@ for sub in ("css", "js", "img/portfolio"):
 shutil.copy(os.path.join(HERE, "style.css"), f"{OUT}/css/style.css")
 shutil.copy(os.path.join(HERE, "form.js"), f"{OUT}/js/form.js")
 shutil.copytree(os.path.join(HERE, "fonts"), f"{OUT}/fonts", dirs_exist_ok=True)
-open(f"{OUT}/_redirects", "w").write("/uslugi/unit-ekonomika/ / 301\n/en/services/unit-economics/ /en/ 301\n/uslugi/nastrojka-analitiki/ /uslugi/nastrojka-google-analytics-4/ 301\n/uslugi/vedenie-internet-magazina/ /#formats 301\n/uslugi/audit-internet-magazina/ /#formats 301\n/uslugi/audit-kartochek-tovara/ /#formats 301\n/en/services/ecommerce-product-management/ /en/#formats 301\n/en/services/ecommerce-audit/ /en/#formats 301\n/en/services/marketplace-listing-audit/ /en/#formats 301\n")
+open(f"{OUT}/_redirects", "w").write("/uslugi/unit-ekonomika/ / 301\n/en/services/unit-economics/ /en/ 301\n/uslugi/nastrojka-analitiki/ /uslugi/nastrojka-google-analytics-4/ 301\n/uslugi/vedenie-internet-magazina/ /uslugi/podderzhka-i-razvitie-internet-magazina/ 301\n/uslugi/audit-internet-magazina/ /uslugi/podderzhka-i-razvitie-internet-magazina/ 301\n/uslugi/audit-kartochek-tovara/ /#formats 301\n/en/services/ecommerce-product-management/ /en/services/ecommerce-support-and-growth/ 301\n/en/services/ecommerce-audit/ /en/services/ecommerce-support-and-growth/ 301\n/en/services/marketplace-listing-audit/ /en/#formats 301\n")
 open(f"{OUT}/_headers", "w").write("/private/*\n  X-Robots-Tag: noindex, nofollow, noarchive\n")
 open(f"{OUT}/favicon.svg", "w").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0f0f0e"/><text x="32" y="44" font-family="Georgia,serif" font-size="34" fill="#f6f4ef" text-anchor="middle">K</text></svg>')
 print(len(pages), "pages")
