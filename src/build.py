@@ -16,13 +16,13 @@ def price(rub, lang):
     return f"{rub:,} ₽".replace(",", " ")
 
 T = {
- "ru": {"home": "Главная", "services": "Услуги", "formats": "Форматы", "portfolio": "Портфолио", "about": "Обо мне", "contact": "Контакты",
+ "ru": {"paths_t": "Как можно работать", "p1": "Есть конкретная задача — делаю её под ключ с понятным результатом и фиксированной ценой: магазин, аудит, аналитика, ТЗ, финмодель.", "p1go": "Выбрать услугу", "p2h": "Комплексное сотрудничество", "p2": "Нужен постоянный рост магазина — беру на себя развитие продукта и проекта: функционал, конверсия, подрядчики, цифры. Ежемесячно.", "p2go": "Смотреть форматы", "svc_sub": "Отдельные задачи с понятным результатом. Подробности и стоимость — на странице каждой услуги.", "home": "Главная", "services": "Разовые услуги", "formats": "Сотрудничество", "portfolio": "Портфолио", "about": "Обо мне", "contact": "Контакты",
         "from": "от", "order": "Обсудить проект", "more": "Подробнее", "includes": "Что входит", "packages": "Пакеты и цены",
         "faq": "Частые вопросы", "other": "Другие услуги", "name": "Имя", "contact_f": "Telegram или email", "msg": "Расскажите о задаче",
         "send": "Отправить", "sent": "Спасибо! Отвечу в течение дня.", "err": "Не отправилось. Напишите в Telegram.",
         "consent": "Отправляя форму, вы соглашаетесь на обработку данных для ответа на заявку.",
         "eyebrow": "E-commerce · Продукт · Аналитика", "legal": "Все упомянутые на сайте названия компаний, брендов, товарные знаки, знаки обслуживания, логотипы и изображения являются собственностью их правообладателей. Они используются исключительно в информационных целях — для описания профессионального опыта автора, полученного в рамках работы над проектами в качестве сотрудника или подрядчика. Упоминание не означает, что правообладатели являются партнёрами, спонсорами или заказчиками Kuznetsov Ecommerce Studio, одобряют её услуги или как-либо связаны с ней. Сайт не является официальным представительством ни одного из упомянутых брендов. Скриншоты проектов приведены для иллюстрации выполненных работ и могут не отражать их текущий вид. Если вы правообладатель и считаете, что материалы на сайте нарушают ваши права, напишите на {EMAIL} — материал будет скорректирован или удалён в кратчайший срок. Информация о ценах носит ознакомительный характер и не является публичной офертой.", "svc_path": "uslugi", "switch": "EN", "prefix": "", "lead": "Фрилансер в e-commerce: создание и развитие интернет-магазинов, аудит, аналитика"},
- "en": {"home": "Home", "services": "Services", "formats": "Engagement", "portfolio": "Portfolio", "about": "About", "contact": "Contact",
+ "en": {"paths_t": "How we can work", "p1": "You have a specific task — I deliver it end to end with a clear result and a fixed price: store, audit, analytics, specs, financial model.", "p1go": "Choose a service", "p2h": "Ongoing partnership", "p2": "You need continuous growth — I take ownership of product and project: features, conversion, contractors, numbers. Monthly.", "p2go": "See formats", "svc_sub": "Individual tasks with a clear outcome. Details and pricing on each service page.", "home": "Home", "services": "One-off services", "formats": "Partnership", "portfolio": "Portfolio", "about": "About", "contact": "Contact",
         "from": "from", "order": "Discuss a project", "more": "Learn more", "includes": "What's included", "packages": "Packages & pricing",
         "faq": "FAQ", "other": "Other services", "name": "Name", "contact_f": "Telegram or email", "msg": "Tell me about your project",
         "send": "Send", "sent": "Thanks! I'll reply within a day.", "err": "Something went wrong. Message me on Telegram.",
@@ -107,7 +107,7 @@ def person(lang):
 
 
 FORMATS = {
- "ru": {"title": "Форматы работы", "intro": "Три формата сотрудничества для собственников интернет-магазинов. Основная часть вознаграждения в «Партнёрстве в росте» зависит от результата: я зарабатываю больше, только когда больше зарабатываете вы.",
+ "ru": {"title": "Комплексное сотрудничество", "intro": "Три формата сотрудничества для собственников интернет-магазинов. Основная часть вознаграждения в «Партнёрстве в росте» зависит от результата: я зарабатываю больше, только когда больше зарабатываете вы.",
    "note": "Штатные менеджер по продукту и менеджер проекта обходятся в 250–400 тыс. ₽ в месяц плюс налоги и найм. Здесь — экспертиза уровня официальных магазинов мировых брендов без найма.",
    "items": [
     {"name": "Сопровождение", "tag": "Регулярное развитие", "price": "90 000 ₽", "per": "в месяц", "term": "от 3 месяцев", "for": "Нужна постоянная команда развития без найма в штат.",
@@ -116,7 +116,7 @@ FORMATS = {
      "pts": ["Всё, что входит в «Сопровождение»", "Ответственность за рост конверсии и среднего чека", "Прирост считается к базе за 3–6 месяцев с учётом сезонности", "Бонус начисляется только с прироста — если роста нет, вы платите только фикс", "Прозрачный ежемесячный отчёт: база, факт, прирост"], "rec": True, "amount": 70000},
     {"name": "Рост конверсии", "tag": "Пилотный проект", "price": "180 000 ₽", "per": "фиксированная цена за проект", "for": "Находим, где магазин теряет деньги, и сразу исправляем самое прибыльное. Не отчёт в стол, а внедрённые изменения и цифры до и после.",
      "pts": ["Разбор воронки, аналитики и поведения покупателей: где и почему уходят деньги", "Список проблем с оценкой, сколько выручки теряет каждая", "Внедряем самые прибыльные улучшения: карточка, корзина, оформление заказа, допродажи", "Настраиваем аналитику, чтобы рост был виден в цифрах", "Отчёт: конверсия и выручка до и после, план дальнейшего развития", "Стоимость засчитывается, если продолжаем в «Партнёрстве в росте»"], "rec": False, "amount": 180000}]},
- "en": {"title": "Engagement models", "intro": "Three ways to work together. In Growth Partnership most of my reward depends on results: I earn more only when you do.",
+ "en": {"title": "Ongoing partnership", "intro": "Three ways to work together. In Growth Partnership most of my reward depends on results: I earn more only when you do.",
    "note": "An in-house product manager costs far more plus taxes and hiring. Here you get the expertise behind official stores of global brands without hiring.",
    "items": [
     {"name": "Retainer", "tag": "Ongoing development", "price": "90 000 ₽", "per": "per month", "term": "3 months minimum", "for": "You need a steady growth team without hiring.",
@@ -164,7 +164,11 @@ def home(lang):
 <div class="stats">{st}</div>
 <p class="brands">{''.join(f'<span>{E(b)}</span>' for b in BRANDS)}</p>
 </div></section>
-<section id="services" class="sec"><div class="wrap"><div class="sec-head"><h2><span class="kicker">01</span>{t['services']}</h2></div><div class="svc">{cards}</div></div></section>
+<section id="paths" class="sec paths-sec"><div class="wrap"><div class="sec-head"><h2>{t['paths_t']}</h2></div><div class="paths">
+<a class="path" href="#services"><span class="kicker">01</span><h3>{t['services']}</h3><p>{t['p1']}</p><span class="go">{t['p1go']} →</span></a>
+<a class="path rec" href="#formats"><span class="kicker">02</span><h3>{t['p2h']}</h3><p>{t['p2']}</p><span class="go">{t['p2go']} →</span></a>
+</div></div></section>
+<section id="services" class="sec"><div class="wrap"><div class="sec-head"><h2><span class="kicker">01</span>{t['services']}</h2><p class="sub">{t['svc_sub']}</p></div><div class="svc">{cards}</div></div></section>
 {formats(L)}
 <section id="portfolio" class="sec alt"><div class="wrap"><div class="sec-head"><h2><span class="kicker">03</span>{t['portfolio']}</h2></div><div class="cases">{port}</div></div></section>
 <section id="about" class="sec"><div class="wrap"><div class="sec-head"><h2><span class="kicker">04</span>{t['about']}</h2></div><!--noindex--><noindex><div class="about" data-nosnippet data-about="/private/about-{L}.json" aria-live="polite"></div></noindex><!--/noindex--></div></section>
