@@ -13,16 +13,16 @@ def usd(rub):
     return max(20, round(rub / 85 / 5) * 5)
 
 def price(rub, lang):
-    return f"{rub:,} ₽".replace(",", " ") if lang == "ru" else f"${usd(rub):,}"
+    return f"{rub:,} ₽".replace(",", " ")
 
 T = {
- "ru": {"home": "Главная", "services": "Услуги", "portfolio": "Портфолио", "about": "Обо мне", "contact": "Контакты",
+ "ru": {"home": "Главная", "services": "Услуги", "formats": "Форматы", "portfolio": "Портфолио", "about": "Обо мне", "contact": "Контакты",
         "from": "от", "order": "Обсудить проект", "more": "Подробнее", "includes": "Что входит", "packages": "Пакеты и цены",
         "faq": "Частые вопросы", "other": "Другие услуги", "name": "Имя", "contact_f": "Telegram или email", "msg": "Расскажите о задаче",
         "send": "Отправить", "sent": "Спасибо! Отвечу в течение дня.", "err": "Не отправилось. Напишите в Telegram.",
         "consent": "Отправляя форму, вы соглашаетесь на обработку данных для ответа на заявку.",
         "eyebrow": "E-commerce · Продукт · Аналитика", "legal": "Все упомянутые на сайте названия компаний, брендов, товарные знаки, знаки обслуживания, логотипы и изображения являются собственностью их правообладателей. Они используются исключительно в информационных целях — для описания профессионального опыта автора, полученного в рамках работы над проектами в качестве сотрудника или подрядчика. Упоминание не означает, что правообладатели являются партнёрами, спонсорами или заказчиками Kuznetsov Ecommerce Studio, одобряют её услуги или как-либо связаны с ней. Сайт не является официальным представительством ни одного из упомянутых брендов. Скриншоты проектов приведены для иллюстрации выполненных работ и могут не отражать их текущий вид. Если вы правообладатель и считаете, что материалы на сайте нарушают ваши права, напишите на {EMAIL} — материал будет скорректирован или удалён в кратчайший срок. Информация о ценах носит ознакомительный характер и не является публичной офертой.", "svc_path": "uslugi", "switch": "EN", "prefix": "", "lead": "Фрилансер в e-commerce: создание и развитие интернет-магазинов, аудит, аналитика"},
- "en": {"home": "Home", "services": "Services", "portfolio": "Portfolio", "about": "About", "contact": "Contact",
+ "en": {"home": "Home", "services": "Services", "formats": "Engagement", "portfolio": "Portfolio", "about": "About", "contact": "Contact",
         "from": "from", "order": "Discuss a project", "more": "Learn more", "includes": "What's included", "packages": "Packages & pricing",
         "faq": "FAQ", "other": "Other services", "name": "Name", "contact_f": "Telegram or email", "msg": "Tell me about your project",
         "send": "Send", "sent": "Thanks! I'll reply within a day.", "err": "Something went wrong. Message me on Telegram.",
@@ -37,7 +37,7 @@ ROBOTS = '<meta name="robots" content="noindex, nofollow">\n' if NOINDEX else ""
 
 def page(lang, path, alt_path, title, desc, body, schema, og_type="website"):
     t = T[lang]
-    nav = "".join(f'<a href="{t["prefix"]}/#{a}">{t[k]}</a>' for k, a in [("services", "services"), ("portfolio", "portfolio"), ("about", "about"), ("contact", "contact")])
+    nav = "".join(f'<a href="{t["prefix"]}/#{a}">{t[k]}</a>' for k, a in [("services", "services"), ("formats", "formats"), ("portfolio", "portfolio"), ("about", "about"), ("contact", "contact")])
     ld = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in schema)
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
@@ -105,6 +105,33 @@ def person(lang):
             "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": "Google Analytics Certification"}, {"@type": "EducationalOccupationalCredential", "name": "Microsoft AI Product Management Professional Certificate"}, {"@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": "MBA in Marketing"}],
             "sameAs": [TELEGRAM, KWORK]}
 
+
+FORMATS = {
+ "ru": {"title": "Форматы работы", "intro": "Три формата сотрудничества для собственников интернет-магазинов. Основная часть вознаграждения в Growth Partnership зависит от результата: я зарабатываю больше, только когда больше зарабатываете вы.",
+   "note": "Штатный продакт-менеджер обходится в 250–400 тыс. ₽ в месяц плюс налоги и найм. Здесь — экспертиза уровня официальных магазинов мировых брендов без найма.",
+   "items": [
+    {"name": "Retainer", "tag": "Регулярное развитие", "price": "90 000 ₽", "per": "в месяц", "term": "от 3 месяцев", "for": "Нужна постоянная команда развития без найма в штат.",
+     "pts": ["До 30 часов в месяц", "Новый функционал, интеграции, автоматизация", "Постановка задач и контроль подрядчиков", "Еженедельный созвон и ежемесячный отчёт"], "rec": False, "amount": 90000},
+    {"name": "Growth Partnership", "tag": "Рекомендую", "price": "70 000 ₽", "per": "в месяц + 7% от прироста выручки", "term": "от 6 месяцев", "for": "Хотите расти и платить за результат, а не за часы.",
+     "pts": ["Всё, что входит в Retainer", "Ответственность за рост конверсии и среднего чека", "Прирост считается к базе за 3–6 месяцев с учётом сезонности", "Бонус за результат — не более 150 000 ₽ в месяц", "Прозрачный ежемесячный отчёт: база, факт, прирост"], "rec": True, "amount": 70000},
+    {"name": "Sprint", "tag": "Быстрый старт", "price": "180 000 ₽", "per": "за проект", "term": "4–6 недель", "for": "Хотите сначала увидеть результат на одной задаче.",
+     "pts": ["Глубокий аудит воронки и аналитики", "Внедрение 3–5 улучшений конверсии", "Замер до и после", "Стоимость засчитывается при переходе в Growth Partnership"], "rec": False, "amount": 180000}]},
+ "en": {"title": "Engagement models", "intro": "Three ways to work together. In Growth Partnership most of my reward depends on results: I earn more only when you do.",
+   "note": "An in-house product manager costs far more plus taxes and hiring. Here you get the expertise behind official stores of global brands without hiring.",
+   "items": [
+    {"name": "Retainer", "tag": "Ongoing development", "price": "90 000 ₽", "per": "per month", "term": "3 months minimum", "for": "You need a steady growth team without hiring.",
+     "pts": ["Up to 30 hours a month", "New features, integrations, automation", "Contractor management", "Weekly call and monthly report"], "rec": False, "amount": 90000},
+    {"name": "Growth Partnership", "tag": "Recommended", "price": "70 000 ₽", "per": "per month + 7% of revenue growth", "term": "6 months minimum", "for": "You want to grow and pay for results, not hours.",
+     "pts": ["Everything in Retainer", "Ownership of conversion and AOV growth", "Growth measured vs a seasonally adjusted 3–6 month baseline", "Performance fee capped at 150 000 ₽ a month", "Transparent monthly report"], "rec": True, "amount": 70000},
+    {"name": "Sprint", "tag": "Quick start", "price": "180 000 ₽", "per": "per project", "term": "4–6 weeks", "for": "You want to see results on one focused project first.",
+     "pts": ["Deep funnel and analytics audit", "3–5 conversion improvements shipped", "Before/after measurement", "Credited towards Growth Partnership"], "rec": False, "amount": 180000}]},
+}
+
+def formats(L):
+    F = FORMATS[L]; t = T[L]
+    cards = "".join(f"""<div class="fmt{' rec' if it['rec'] else ''}"><p class="tag">{E(it['tag'])}</p><h3>{E(it['name'])}</h3><p class="fp">{it['price']}</p><p class="per">{E(it['per'])}</p><p class="for">{E(it['for'])}</p><ul>{''.join(f'<li>{E(x)}</li>' for x in it['pts'])}</ul><p class="term">{E(it['term'])}</p><a class="btn{'' if it['rec'] else ' ghost'}" href="#contact">{t['order']}</a></div>""" for it in F["items"])
+    return f"""<section id="formats" class="sec dark-sec"><div class="wrap"><div class="sec-head"><h2><span class="kicker">02</span>{F['title']}</h2><p class="sub">{E(F['intro'])}</p></div><div class="fmts">{cards}</div><p class="fnote">{E(F['note'])}</p></div></section>"""
+
 def home(lang):
     t = T[lang]; L = lang
     if L == "ru":
@@ -126,7 +153,7 @@ def home(lang):
 <p>Today I'm building a marketplace from scratch inside the Namba One super app. Previously I co-founded a studio building tools for Shopify and Ecwid merchants in the US, later acquired by a major market player. Official professional certificates in Microsoft AI Product Management and Google Analytics.</p>"""
         lead = "15 years building e-commerce for <em>global brands</em>. Now for your business."
         stats = [("15+", "years in e-commerce"), ("10", "official online stores of Western brands, a distribution company, an international marketplace and a premium restaurant"), ("MBA", "in Marketing, plus official professional certificates in Microsoft AI Product Management and Google Analytics")]
-    cards = "".join(f"""<a class="item" href="{svc_url(s,L)}"><span class="n">{i:02d}</span><h3>{E(s[L]['name'])}</h3><p>{E(s[L]['short'])}</p><span class="p">{t['from']} {price(s['price'],L)}</span><span class="ar">→</span></a>""" for i, s in enumerate(SERVICES, 1))
+    cards = "".join(f"""<a class="item" href="{svc_url(s,L)}"><span class="n">{i:02d}</span><h3>{E(s[L]['name'])}</h3><p>{E(s[L]['short'])}</p><span class="p"></span><span class="ar">→</span></a>""" for i, s in enumerate(SERVICES, 1))
     port = "".join(f"""<article class="case"><img src="/img/portfolio/{p['id']}.webp" alt="{E(p[L][0])} — {E(p[L][1])}" loading="lazy" width="800" height="600"><div><h3>{E(p[L][0])}</h3><p class="muted">{E(p[L][1])}</p><p>{E(p[L][2])}</p></div></article>""" for p in PORTFOLIO)
     st = "".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in stats)
     body = f"""<section class="hero dark"><div class="wrap">
@@ -138,8 +165,9 @@ def home(lang):
 <p class="brands">{''.join(f'<span>{E(b)}</span>' for b in BRANDS)}</p>
 </div></section>
 <section id="services" class="sec"><div class="wrap"><div class="sec-head"><h2><span class="kicker">01</span>{t['services']}</h2></div><div class="svc">{cards}</div></div></section>
-<section id="portfolio" class="sec alt"><div class="wrap"><div class="sec-head"><h2><span class="kicker">02</span>{t['portfolio']}</h2></div><div class="cases">{port}</div></div></section>
-<section id="about" class="sec"><div class="wrap"><div class="sec-head"><h2><span class="kicker">03</span>{t['about']}</h2></div><!--noindex--><noindex><div class="about" data-nosnippet data-about="/private/about-{L}.json" aria-live="polite"></div></noindex><!--/noindex--></div></section>
+{formats(L)}
+<section id="portfolio" class="sec alt"><div class="wrap"><div class="sec-head"><h2><span class="kicker">03</span>{t['portfolio']}</h2></div><div class="cases">{port}</div></div></section>
+<section id="about" class="sec"><div class="wrap"><div class="sec-head"><h2><span class="kicker">04</span>{t['about']}</h2></div><!--noindex--><noindex><div class="about" data-nosnippet data-about="/private/about-{L}.json" aria-live="polite"></div></noindex><!--/noindex--></div></section>
 {form(L)}"""
     os.makedirs(f"{OUT}/private", exist_ok=True)
     json.dump({"html": f'<p class="lead">{lead}</p><div>{about}</div>'}, open(f"{OUT}/private/about-{L}.json", "w"), ensure_ascii=False)
@@ -147,8 +175,8 @@ def home(lang):
     alt = "/en/" if L == "ru" else "/"
     offers = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": BRAND, "url": DOMAIN + path,
               "areaServed": ["RU", "KZ", "KG", "UZ"], "founder": {"@type": "Person", "name": "Vadim Kuznetsov"},
-              "hasOfferCatalog": {"@type": "OfferCatalog", "name": t["services"], "itemListElement": [
-                  {"@type": "Offer", "price": s["price"] if L == "ru" else usd(s["price"]), "priceCurrency": "RUB" if L == "ru" else "USD",
+              "hasOfferCatalog": {"@type": "OfferCatalog", "name": t["services"], "itemListElement": [{"@type": "Offer", "name": it["name"], "price": it["amount"], "priceCurrency": "RUB", "description": it["per"]} for it in FORMATS[L]["items"]] + [
+                  {"@type": "Offer", "price": s["price"], "priceCurrency": "RUB",
                    "itemOffered": {"@type": "Service", "name": s[L]["name"], "url": DOMAIN + svc_url(s, L)}} for s in SERVICES]}}
     return path, alt, page(L, path, alt, title, desc, body, [person(L), offers, {"@context": "https://schema.org", "@type": "WebSite", "url": DOMAIN, "name": BRAND, "inLanguage": L}])
 
@@ -174,7 +202,7 @@ def service(s, lang):
         {"@context": "https://schema.org", "@type": "Service", "name": d["name"], "description": d["desc"], "url": DOMAIN + path,
          "provider": {"@type": "Person", "name": "Vadim Kuznetsov", "url": DOMAIN},
          "areaServed": ["RU", "KZ", "KG", "UZ"],
-         "offers": [{"@type": "Offer", "name": n, "price": p if L == "ru" else usd(p), "priceCurrency": "RUB" if L == "ru" else "USD"} for n, p, _, _ in d["packages"]]},
+         "offers": [{"@type": "Offer", "name": n, "price": p, "priceCurrency": "RUB"} for n, p, _, _ in d["packages"]]},
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": t["home"], "item": DOMAIN + t["prefix"] + "/"},
             {"@type": "ListItem", "position": 2, "name": d["name"], "item": DOMAIN + path}]}]
