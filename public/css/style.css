@@ -144,3 +144,9 @@ body{font-weight:400;letter-spacing:0}
  .grid.three,.cases,.about{grid-template-columns:1fr;gap:40px}.pkg{border-right:0;border-bottom:1px solid var(--line)}
  .links-list{columns:1}.sec-head{display:block}
 }
+
+/* logo: bottom line justified to the width of KUZNETSOV */
+.logo{display:inline-flex;flex-direction:column;align-items:stretch}
+.logo .lw{margin-right:-.34em}
+.logo .ls{display:flex;justify-content:space-between;letter-spacing:0!important;margin-top:7px}
+.logo .ls i{font-style:normal}

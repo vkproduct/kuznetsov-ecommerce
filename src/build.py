@@ -65,7 +65,7 @@ def page(lang, path, alt_path, title, desc, body, schema, og_type="website"):
 </head>
 <body>
 <header class="top"><div class="wrap row">
-<a class="logo" href="{t['prefix']}/" aria-label="{BRAND}"><span class="lw">Kuznetsov</span><span class="ls">Ecommerce Studio</span></a>
+<a class="logo" href="{t['prefix']}/" aria-label="{BRAND}"><span class="lw">Kuznetsov</span><span class="ls" aria-hidden="true"><i>E</i><i>C</i><i>O</i><i>M</i><i>M</i><i>E</i><i>R</i><i>C</i><i>E</i><i>&nbsp;</i><i>S</i><i>T</i><i>U</i><i>D</i><i>I</i><i>O</i></span></a>
 <nav>{nav}<a class="lang" href="{alt_path}" hreflang="{'en' if lang=='ru' else 'ru'}">{t['switch']}</a></nav>
 </div></header>
 <main>
