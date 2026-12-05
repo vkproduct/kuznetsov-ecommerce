@@ -101,7 +101,7 @@ def person(lang):
     return {"@context": "https://schema.org", "@type": "Person", "name": "Vadim Kuznetsov",
             "alternateName": "Вадим Кузнецов", "url": DOMAIN,
             "jobTitle": "E-commerce Product Manager" if lang == "en" else "Продакт-менеджер в e-commerce",
-            "knowsAbout": ["e-commerce", "Shopify", "Tilda", "Ecwid", "Google Analytics 4", "Яндекс Метрика", "marketplace"],
+            "knowsAbout": ["e-commerce", "1С-Битрикс", "Shop-Script", "Shopify", "Google Analytics 4", "Яндекс Метрика", "marketplace"],
             "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": "Google Analytics Certification"}, {"@type": "EducationalOccupationalCredential", "name": "Microsoft AI Product Management Professional Certificate"}, {"@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": "MBA in Marketing"}],
             "sameAs": [TELEGRAM, KWORK]}
 
@@ -153,7 +153,7 @@ def home(lang):
 <p>Today I'm building a marketplace from scratch inside the Namba One super app. Previously I co-founded a studio building tools for Shopify and Ecwid merchants in the US, later acquired by a major market player. Official professional certificates in Microsoft AI Product Management and Google Analytics.</p>"""
         lead = "15 years building e-commerce for <em>global brands</em>. Now for your business."
         stats = [("15+", "years in e-commerce"), ("10", "official online stores of Western brands, a distribution company, an international marketplace and a premium restaurant"), ("MBA", "in Marketing, plus official professional certificates in Microsoft AI Product Management and Google Analytics")]
-    cards = "".join(f"""<a class="item" href="{svc_url(s,L)}"><span class="n">{i:02d}</span><h3>{E(s[L]['name'])}</h3><p>{E(s[L]['short'])}</p><span class="p"></span><span class="ar">→</span></a>""" for i, s in enumerate(SERVICES, 1))
+    cards = "".join(f"""<a class="item" href="{svc_url(s,L)}"><span class="n">{i:02d}</span><h3>{E(s[L]['name'])}</h3><p>{E(s[L]['short'])}</p><span class="p">{price(s['price'],L) if s.get('show_price') else ''}</span><span class="ar">→</span></a>""" for i, s in enumerate(SERVICES, 1))
     port = "".join(f"""<article class="case"><img src="/img/portfolio/{p['id']}.webp" alt="{E(p[L][0])} — {E(p[L][1])}" loading="lazy" width="800" height="600"><div><h3>{E(p[L][0])}</h3><p class="muted">{E(p[L][1])}</p><p>{E(p[L][2])}</p></div></article>""" for p in PORTFOLIO)
     st = "".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in stats)
     body = f"""<section class="hero dark"><div class="wrap">

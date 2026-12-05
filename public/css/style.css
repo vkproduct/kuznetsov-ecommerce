@@ -170,7 +170,7 @@ body{font-weight:400;letter-spacing:0}
 .fmt .btn.ghost{background:transparent;color:var(--paper);border-color:rgba(246,244,239,.4)}
 .fmt .btn.ghost:hover{background:var(--paper);color:var(--ink)}
 .fnote{margin:44px 0 0;color:rgba(246,244,239,.55);font-size:15px;max-width:760px}
-.svc a.item{grid-template-columns:70px 1.1fr 1.6fr 30px}.svc .p{display:none}
+.svc a.item{grid-template-columns:70px 1.1fr 1.4fr 140px 30px}
 @media(max-width:900px){.paths{grid-template-columns:1fr}.path,.path+.path{padding:36px 0;border-right:0;border-bottom:1px solid var(--line)}.fmts{grid-template-columns:1fr}.fmt{border-right:0;border-bottom:1px solid rgba(246,244,239,.12)}.svc a.item{grid-template-columns:40px 1fr 24px}
 
  .wrap{padding:0 22px}.top nav a:not(.lang){display:none}.top .row{height:64px}.logo .lw{font-size:18px}
