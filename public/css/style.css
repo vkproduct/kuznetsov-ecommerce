@@ -193,3 +193,4 @@ body{font-weight:400;letter-spacing:0}
 .fnote a{color:var(--gold)}
 .price.inline small{font-size:13px;color:inherit;opacity:.6}
 .dark-sec+.seo-text,.hero+.seo-text{padding-top:110px}
+.top nav a{font-weight:600}
