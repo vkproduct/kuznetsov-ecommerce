@@ -40,7 +40,8 @@ def page(lang, path, alt_path, title, desc, body, schema, og_type="website"):
     nav = "".join(f'<a href="{t["prefix"]}/#{a}">{t[k]}</a>' for k, a in [("services", "services"), ("formats", "formats"), ("portfolio", "portfolio"), ("about", "about"), ("contact", "contact")])
     ld = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in schema)
     return f"""<!DOCTYPE html>
-<html lang="{lang}">
+<html lang="{lang}" class="no-js">
+<script>document.documentElement.className="js"</script>
 <head>
 <meta charset="utf-8">
 {ROBOTS}<meta name="viewport" content="width=device-width, initial-scale=1">

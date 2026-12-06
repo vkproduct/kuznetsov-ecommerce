@@ -194,3 +194,21 @@ body{font-weight:400;letter-spacing:0}
 .price.inline small{font-size:13px;color:inherit;opacity:.6}
 .dark-sec+.seo-text,.hero+.seo-text{padding-top:110px}
 .top nav a{font-weight:600}
+
+/* motion */
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.js .hero .eyebrow,.js .hero h1,.js .hero .sub,.js .hero .cta,.js .hero .stats,.js .hero .brands,.js .hero .crumbs{opacity:0;animation:rise 1s cubic-bezier(.2,.7,.2,1) forwards}
+.js .hero .eyebrow,.js .hero .crumbs{animation-delay:.05s}.js .hero h1{animation-delay:.15s}.js .hero .sub{animation-delay:.35s}
+.js .hero .cta{animation-delay:.5s}.js .hero .stats{animation-delay:.65s}.js .hero .brands{animation-delay:.8s}
+.hero h1 em{background:linear-gradient(90deg,var(--gold),#d9bc85,var(--gold));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+.js .reveal{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+.top nav a:not(.lang){position:relative}
+.top nav a:not(.lang):after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.top nav a:not(.lang):hover:after{transform:scaleX(1)}
+.btn{position:relative;overflow:hidden}
+.fmt{transition:transform .4s,background .4s}.fmt:hover{transform:translateY(-6px)}
+.case img{transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .4s}.case{overflow:hidden}.case:hover img{transform:scale(1.04)}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.js .reveal,.js .hero *{opacity:1!important;transform:none!important}}
