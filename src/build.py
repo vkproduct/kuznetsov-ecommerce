@@ -221,6 +221,13 @@ def support_page(L):
         schema.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in S["faq"]]})
     return S["path"], alt, page(L, S["path"], alt, S["title"], S["desc"], body, schema)
 
+import re as _re
+def linkify(txt, L):
+    def r(m):
+        s = next(x for x in SERVICES if x['slug'] == m.group(1))
+        return f'<a href="{svc_url(s, L)}">{m.group(2)}</a>'
+    return _re.sub(r'\[\[([a-z0-9-]+)\|([^\]]+)\]\]', r, txt)
+
 def service(s, lang):
     t = T[lang]; d = s[lang]; L = lang
     path = svc_url(s, L); alt = svc_url(s, "en" if L == "ru" else "ru")
@@ -235,7 +242,7 @@ def service(s, lang):
 <h1>{E(d['h1'])}</h1><p class="sub">{E(d['intro'])}</p><p class="muted">{proof}</p>
 <p class="cta"><a class="btn" href="#contact">{t['order']}</a> <span class="price inline">{'' if s.get('show_price') else t['from'] + ' '}{price(s['price'],L)}{(' <small>' + s['price_note'][L] + '</small>') if s.get('price_note') else ''}</span></p></div></section>
 <section class="sec"><div class="wrap narrow"><h2>{t['includes']}</h2><ul class="check">{inc}</ul></div></section>
-{''.join(f'<section class="sec seo-text"><div class="wrap narrow"><h2>{E(h)}</h2>' + ''.join(f'<p>{E(p)}</p>' for p in ps) + '</div></section>' for h, ps in d.get('seo', []))}
+{''.join(f'<section class="sec seo-text"><div class="wrap narrow"><h2>{E(h)}</h2>' + ''.join(f'<p>{linkify(E(p), L)}</p>' for p in ps) + '</div></section>' for h, ps in d.get('seo', []))}
 <section class="sec alt"><div class="wrap"><h2>{t['packages']}</h2><div class="grid three">{pk}</div></div></section>
 {f'<section class="sec"><div class="wrap narrow"><h2>{t["faq"]}</h2>{faq}</div></section>' if faq else ''}
 <section class="sec"><div class="wrap narrow"><h2>{t['other']}</h2><ul class="links-list">{other}</ul></div></section>
